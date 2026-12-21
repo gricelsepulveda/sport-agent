@@ -25,3 +25,5 @@ La referencia de exactitud verifica el cálculo, no si la recomendación le gust
 5. **Adversario, restricciones imposibles:** solo domingo de 22:00 a 23:00, presupuesto 0 y 5 minutos a pie.
 
 Los casos no se usaron para ajustar el prompt ni los pesos.
+
+**Ajuste posterior a la primera corrida de repetibilidad (21-dic-2026).** El umbral no cambia. El verificador automático marcaba dos falsos errores: nombrar Golf para rechazarlo y citar el taller de ejemplo del caso 5. En cambio, no detectó un error real del caso 5, que se encontró leyendo la respuesta. Por eso el caso 5 pasa a repetirse 3 veces y las respuestas también se leen a mano. La primera corrida se conserva en `repetibilidad-corrida-1.json`.

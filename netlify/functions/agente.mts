@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION_AGENTE = '2.2';
+export const VERSION_AGENTE = '2.3';
 export const MAX_BYTES = 24_000;
 /** Modelo DeepSeek alojado en Deploy (ex Hive), API compatible con OpenAI. Se cambia por entorno. */
 export const MODELO = 'deepseek-ai/deepseek-v4.1-flash-1214';
@@ -122,10 +122,10 @@ const RESULTADOS = objeto({
   }), 5),
   combinacion: nulo(objeto({
     motivos: lista(uno('excluida', 'horario', 'presupuesto', 'cupos', 'tiempo'), 5),
-    recupera: numero(0, 10_000),
+    total_sin_limite: numero(0, 10_000),
     ejemplo: texto(200),
-    tiempo_max: numero(0, 60),
-    presupuesto_max: precio,
+    minutos_para_ejemplo: numero(0, 60),
+    presupuesto_para_ejemplo: precio,
   })),
 });
 

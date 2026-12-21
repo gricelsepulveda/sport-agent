@@ -46,10 +46,11 @@ export function armarSolicitud(r: Resultado, datos: DatosWeb, pregunta: string) 
       sugerencias: filtros.sugerencias,
       combinacion: filtros.combinacion && {
         motivos: filtros.combinacion.motivos,
-        recupera: filtros.combinacion.recupera,
+        // Nombres explícitos: DeepSeek juntó el total con los minutos del ejemplo (corrida 1).
+        total_sin_limite: filtros.combinacion.recupera,
         ejemplo: talleres.get(filtros.combinacion.ejemplo.id)!.nombre,
-        tiempo_max: filtros.combinacion.ejemplo.tiempo_max,
-        presupuesto_max: filtros.combinacion.ejemplo.presupuesto_max,
+        minutos_para_ejemplo: filtros.combinacion.ejemplo.tiempo_max,
+        presupuesto_para_ejemplo: filtros.combinacion.ejemplo.presupuesto_max,
       },
     },
     ...(pregunta.trim() ? { pregunta: pregunta.trim() } : {}),

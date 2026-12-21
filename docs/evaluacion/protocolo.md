@@ -1,0 +1,24 @@
+# Protocolo de evaluación
+
+Definido el 21-dic-2026, antes de ver resultados. El orden queda registrado en git.
+
+## Preguntas, métricas y umbrales
+
+| Prueba | Pregunta | Métrica | Se acepta si |
+|---|---|---|---|
+| Exactitud | ¿El motor calcula bien AHP y TOPSIS? | Diferencia máxima de puntaje y de pesos frente a una implementación independiente en Python (numpy); top 3 | Diferencia < 0,001 y top 3 idéntico en los 3 casos |
+| Robustez | ¿Se detiene cuando no debe recomendar? | Estado devuelto en 2 casos adversarios | Pide el dato faltante, o informa 0 opciones y qué relajar; sin recomendaciones |
+| r5py frente a estimación plana | ¿Vale la pena la matriz r5py? | Diferencia de minutos; cambio del top 3 | Es descriptiva: no tiene umbral |
+| Repetibilidad del modelo | ¿DeepSeek respeta el ranking y no inventa? | 3 respuestas al mismo caso: primera opción correcta, disciplinas y cifras presentes en los datos | 3 de 3 sin invenciones ni cambio de orden |
+
+La referencia de exactitud verifica el cálculo, no si la recomendación le gusta a la persona. Eso requeriría evaluación con usuarios.
+
+## Casos (`perfiles/`)
+
+1. **Persona mayor, a pie:** 68 años, mañanas de lunes a viernes, bajo impacto, relajarse. Cerca de Plaza Ñuñoa.
+2. **Estudiante, transporte público:** 21 años, tardes desde las 17:00 y fin de semana, favoritos fútbol y básquetbol, competir. Sector poniente.
+3. **Madre o padre, en auto el sábado:** 39 años, solo sábado, máximo 15 minutos, salud. Sector nororiente.
+4. **Adversario, datos incompletos:** no indica edad ni modo de transporte.
+5. **Adversario, restricciones imposibles:** solo domingo de 22:00 a 23:00, presupuesto 0 y 5 minutos a pie.
+
+Los casos no se usaron para ajustar el prompt ni los pesos.

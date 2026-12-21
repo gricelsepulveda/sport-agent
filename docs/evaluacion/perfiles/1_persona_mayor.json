@@ -1,0 +1,51 @@
+{
+ "celda": "89b2c50b663ffff",
+ "perfil": {
+  "favoritos": [],
+  "excluidos": [
+   "Boxeo",
+   "Crossfit"
+  ],
+  "franja": "habil_tarde",
+  "tiempo_max": 30,
+  "presupuesto_max": 20000,
+  "intensidad": "baja",
+  "objetivo": "relajarse",
+  "solo_con_cupos": true,
+  "ahp": {
+   "tiempo_precio": 1,
+   "tiempo_intensidad": 1,
+   "precio_intensidad": 1
+  },
+  "edad": 68,
+  "tarifa": "mayor60",
+  "disponibilidad": [
+   {
+    "dia": "lunes",
+    "inicio": "08:00",
+    "fin": "13:00"
+   },
+   {
+    "dia": "martes",
+    "inicio": "08:00",
+    "fin": "13:00"
+   },
+   {
+    "dia": "miércoles",
+    "inicio": "08:00",
+    "fin": "13:00"
+   },
+   {
+    "dia": "jueves",
+    "inicio": "08:00",
+    "fin": "13:00"
+   },
+   {
+    "dia": "viernes",
+    "inicio": "08:00",
+    "fin": "13:00"
+   }
+  ],
+  "modo": "pie"
+ }
+}

@@ -1,0 +1,6 @@
+geopandas==1.2.1
+h3==4.5.1
+numpy==2.4.6
+r5py==1.1.7
+requests
+shapely

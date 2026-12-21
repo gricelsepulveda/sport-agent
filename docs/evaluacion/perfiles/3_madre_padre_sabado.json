@@ -1,0 +1,28 @@
+{
+ "celda": "89b2c50b6b7ffff",
+ "perfil": {
+  "favoritos": [],
+  "excluidos": [],
+  "franja": "sabado",
+  "tiempo_max": 15,
+  "presupuesto_max": 40000,
+  "intensidad": "moderada",
+  "objetivo": "salud",
+  "solo_con_cupos": true,
+  "ahp": {
+   "tiempo_precio": 3,
+   "tiempo_intensidad": 5,
+   "precio_intensidad": 2
+  },
+  "edad": 39,
+  "tarifa": "particular",
+  "disponibilidad": [
+   {
+    "dia": "sábado",
+    "inicio": "08:00",
+    "fin": "14:00"
+   }
+  ],
+  "modo": "auto"
+ }
+}

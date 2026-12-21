@@ -1,6 +1,6 @@
 # Resultados de la evaluación
 
-Agente v2.1 · snapshot de talleres del 21-dic-2026 · protocolo en [protocolo.md](protocolo.md) · datos en `resultados.json`, `exactitud.csv` y `r5py_vs_simple.csv`
+Cálculo v2.1 (sin cambios en la v2.2) · snapshot de talleres del 21-dic-2026 · protocolo en [protocolo.md](protocolo.md) · datos en `resultados.json`, `exactitud.csv` y `r5py_vs_simple.csv`
 
 ## Resumen
 
@@ -8,7 +8,8 @@ Agente v2.1 · snapshot de talleres del 21-dic-2026 · protocolo en [protocolo.m
 |---|---|---|---|
 | Exactitud (3 casos) | Diferencia < 0,001 y top 3 idéntico | Diferencia máxima del orden de 10⁻¹⁶; top 3 y orden completo idénticos | Sí |
 | Robustez (2 casos) | Pide datos o dice qué relajar, sin recomendar | Cumple en la segunda corrida; en la primera falló el caso 5 | Sí, tras corregir |
-| Repetibilidad de DeepSeek | 3 de 3 sin invenciones | **No ejecutada**: falta la clave de la API | Pendiente |
+| Repetibilidad de DeepSeek | 3 de 3 sin invenciones | **No ejecutada**: la API rechazó la clave (401) | Pendiente |
+| Línea base v1.0 | Sin umbral, descriptiva | **No ejecutada**, por lo mismo | Pendiente |
 
 ## Exactitud
 

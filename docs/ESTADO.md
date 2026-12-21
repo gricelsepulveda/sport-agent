@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Al 21-dic-2026, agente v2.1. Todo está en local: sin publicar en Netlify ni subir a GitHub.
+Al 21-dic-2026, agente v2.2. Todo está en local: sin publicar en Netlify ni subir a GitHub.
 
 ## Hecho
 
@@ -10,8 +10,8 @@ Al 21-dic-2026, agente v2.1. Todo está en local: sin publicar en Netlify ni sub
 | 2. Recintos | 32 lugares: 9 con ubicación exacta, 19 aproximada y 4 sin dato |
 | 3. Celdas | 249 celdas H3 (187 en la comuna y 62 de borde) |
 | 4. Tiempos | 62.748 combinaciones, 58.971 con tiempo; r5py 1.1.7, OSM del 20-dic y GTFS V171 |
-| 5. Prompt maestro | `prompts/prompt-maestro.md`, modos chat y web |
-| 6. Web y función | Motor, página y función para DeepSeek; 74 pruebas aprobadas |
+| 5. Prompt maestro | `prompts/prompt-maestro.md` |
+| 6. Web y función | Motor, página y función para DeepSeek; 75 pruebas aprobadas |
 | 7. Evaluación | Exactitud y robustez cumplen; ver `docs/evaluacion/resultados.md` |
 | 8. Versiones | `docs/versiones.md`, con lo pendiente marcado |
 
@@ -20,12 +20,16 @@ La página se probó en un navegador, en escritorio y a 375 px, con los datos re
 ## Pendiente
 
 **Necesita a la autora**
-1. Poner la clave de DeepSeek en `.env` y correr la prueba de repetibilidad (5 llamadas).
-2. Hacer la v1.0 y la v1.1 en el chat de DeepSeek y guardar capturas.
-3. Confirmar 4 lugares sin ubicación (7 talleres quedan fuera): JJVV Villa Alemana, Cancha Kutral, Plaza Ñuñoa Sur y JJVV Irarrázaval.
-4. Confirmar que el Departamento de la Persona Mayor está en Av. Grecia 4363 (supuesto).
-5. Revisar la tabla de intensidad y objetivos en `jobs/disciplinas.py`.
-6. Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
+1. Poner en `.env` una clave válida de Deploy. La actual fue rechazada (401) por `api.deploy.com`, `api-cdn.deploy.com` y `api-cdn.thehive.ai`. Hay que copiar la «Secret Key», que el portal muestra solo al crearla (Service API Keys → Create API Key).
+2. Los 4 lugares sin ubicación (7 talleres quedan fuera): JJVV Villa Alemana, Cancha Kutral, Plaza Ñuñoa Sur y JJVV Irarrázaval. En averiguación.
+3. Confirmar que el Departamento de la Persona Mayor está en Av. Grecia 4363 (supuesto).
+4. Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
+
+**Al tener la clave**
+- Repetibilidad y caso adversario con DeepSeek real (5 llamadas).
+- Línea base v1.0 (12 llamadas): `.venv/bin/python jobs/linea_base_v1.py`.
+
+**Resuelto:** la intensidad y los objetivos por disciplina, estimados, fueron aceptados el 21-dic-2026. Siguen declarados como supuesto.
 
 **Antes de publicar**
 - Probar la función en Netlify. La CLI no está instalada, así que no se verificaron el empaquetado, la redirección ni el límite de 10 solicitudes por minuto.

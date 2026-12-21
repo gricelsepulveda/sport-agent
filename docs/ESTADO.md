@@ -1,0 +1,80 @@
+# Estado del proyecto
+
+Al 21-dic-2026, agente v2.1. Todo está en local: sin publicar en Netlify ni subir a GitHub.
+
+## Hecho
+
+| Paso de SPEC | Resultado |
+|---|---|
+| 1. Talleres | 350 en la API, 20 excluidos, 330 talleres en 331 registros y 37 disciplinas |
+| 2. Recintos | 32 lugares: 9 con ubicación exacta, 19 aproximada y 4 sin dato |
+| 3. Celdas | 249 celdas H3 (187 en la comuna y 62 de borde) |
+| 4. Tiempos | 62.748 combinaciones, 58.971 con tiempo; r5py 1.1.7, OSM del 20-dic y GTFS V171 |
+| 5. Prompt maestro | `prompts/prompt-maestro.md`, modos chat y web |
+| 6. Web y función | Motor, página y función para DeepSeek; 74 pruebas aprobadas |
+| 7. Evaluación | Exactitud y robustez cumplen; ver `docs/evaluacion/resultados.md` |
+| 8. Versiones | `docs/versiones.md`, con lo pendiente marcado |
+
+La página se probó en un navegador, en escritorio y a 375 px, con los datos reales.
+
+## Pendiente
+
+**Necesita a la autora**
+1. Poner la clave de DeepSeek en `.env` y correr la prueba de repetibilidad (5 llamadas).
+2. Hacer la v1.0 y la v1.1 en el chat de DeepSeek y guardar capturas.
+3. Confirmar 4 lugares sin ubicación (7 talleres quedan fuera): JJVV Villa Alemana, Cancha Kutral, Plaza Ñuñoa Sur y JJVV Irarrázaval.
+4. Confirmar que el Departamento de la Persona Mayor está en Av. Grecia 4363 (supuesto).
+5. Revisar la tabla de intensidad y objetivos en `jobs/disciplinas.py`.
+6. Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
+
+**Antes de publicar**
+- Probar la función en Netlify. La CLI no está instalada, así que no se verificaron el empaquetado, la redirección ni el límite de 10 solicitudes por minuto.
+- La URL directa `/.netlify/functions/agente` podría saltarse ese límite. Conviene usar una clave exclusiva para este proyecto y desactivarla al terminar.
+
+**Vigencia:** los talleres corresponden al ciclo de enero de 2027 y el GTFS vence el 31-dic-2026.
+
+## Comandos
+
+Ver la página en local:
+
+```bash
+npm --prefix web ci
+```
+
+```bash
+npm --prefix web run dev
+```
+
+Pruebas del motor, la función y la web:
+
+```bash
+npm --prefix web test
+```
+
+Prueba de repetibilidad, después de crear `.env` a partir de `.env.example`:
+
+```bash
+cd web && node --env-file=../.env scripts/repetibilidad.ts
+```
+
+Validación contra Python (requiere el entorno de abajo):
+
+```bash
+.venv/bin/python jobs/validar.py
+```
+
+## Regenerar los datos
+
+Solo si se quiere un snapshot nuevo: cambia los talleres y obliga a repetir la evaluación.
+
+```bash
+brew install openjdk@21 osmium-tool && python3.11 -m venv .venv && .venv/bin/pip install -r jobs/requirements.txt
+```
+
+Las fuentes de OSM y GTFS están en `data/metadata.json`. Se guardan como `data/raw/chile.osm.pbf` y `data/raw/gtfs_dtpm.zip`, y OSM se recorta así:
+
+```bash
+osmium extract -b -70.85,-33.65,-70.45,-33.30 data/raw/chile.osm.pbf -o data/raw/santiago.osm.pbf -s smart
+```
+
+Después, en orden: `snapshot_talleres.py`, `recintos.py`, `celdas.py`, `matriz_r5py.py` (unos 10 minutos; agrega `--rehacer` si cambian celdas o recintos), `matriz_simple.py` y `validar.py`, todos en `jobs/`.

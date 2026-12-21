@@ -26,6 +26,7 @@ export function completarPerfil(p: PerfilEntrada): Perfil {
     intensidad: p.intensidad ?? null,
     objetivo: p.objetivo ?? null,
     solo_con_cupos: p.solo_con_cupos ?? true,
+    dirigidos: p.dirigidos ?? [],
     ahp: {
       tiempo_precio: p.ahp?.tiempo_precio ?? 2,
       tiempo_intensidad: p.ahp?.tiempo_intensidad ?? 3,
@@ -59,6 +60,7 @@ export function clasificarKano(entrada: PerfilEntrada, celda: string | null | un
     fila('presupuesto_max', 'obligatorio', 'filtro', p.presupuesto_max),
     fila('tiempo_max', 'obligatorio', 'filtro', p.tiempo_max),
     fila('solo_con_cupos', 'obligatorio', 'filtro', p.solo_con_cupos),
+    fila('dirigidos', 'obligatorio', 'filtro', lista(p.dirigidos)),
     fila('tiempo', 'desempeno', 'criterio', 'menos minutos es mejor'),
     fila('precio', 'desempeno', 'criterio', 'menos precio es mejor'),
     fila('intensidad', 'desempeno', 'criterio', p.intensidad),

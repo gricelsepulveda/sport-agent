@@ -43,6 +43,8 @@ describe('filtros duros', () => {
     ['edad', { edad_min: 60 }, {}, 10],
     ['edad', { edad_max: 12 }, {}, 10],
     ['excluida', { disciplina: 'Karate' }, { excluidos: ['Karate'] }, 10],
+    ['dirigido', { dirigido_a: 'mujeres' }, {}, 10],
+    ['dirigido', { dirigido_a: 'hombres' }, { dirigidos: ['mujeres'] }, 10],
     ['tarjeta_vecino', { solo_tarjeta_vecino: true }, { tarifa: 'particular' }, 10],
     ['horario', { horarios: [{ dia: 'sábado', inicio: '10:00', fin: '11:00' }] }, {}, 10],
     ['presupuesto', { precios: { vecino: 25001, mayor60: 0, particular: 0 } }, {}, 10],
@@ -51,6 +53,27 @@ describe('filtros duros', () => {
     ['tiempo', {}, {}, null],
   ])('descarta por %s', (motivo, t, p, min) => {
     expect(motivos(t, p, min)).toEqual([motivo]);
+  });
+
+  it('incluye un taller dirigido solo si la persona lo pide', () => {
+    expect(motivos({ dirigido_a: 'mujeres' }, { dirigidos: ['mujeres'] })).toEqual([]);
+  });
+
+  it('si un solo cambio no basta, propone la combinación mínima', () => {
+    const caro = { vecino: 40000, mayor60: 0, particular: 0 };
+    const d = mundo([
+      taller({ id: 'a', recinto_id: 'lejos', precios: caro }),
+      taller({ id: 'b', recinto_id: 'mas_lejos', precios: caro }),
+      taller({ id: 'c', recinto_id: 'lejos', precios: caro, cupos_disponibles: 0 }),
+      taller({ id: 'd', recinto_id: 'lejos', edad_min: 60 }),
+      taller({ id: 'e', recinto_id: 'sin_ruta', cupos_disponibles: 0 }),
+    ], { lejos: 35, mas_lejos: 45, sin_ruta: null });
+    const { sugerencias, combinacion } = ejecutar(perfil(), 'c', d).filtros!;
+    expect(sugerencias).toEqual([]);
+    expect(combinacion).toEqual({
+      motivos: ['presupuesto', 'tiempo'], recupera: 2,
+      ejemplo: { id: 'a', tiempo_max: 35, presupuesto_max: 40000 },
+    });
   });
 
   it('conserva los casos en el borde exacto', () => {

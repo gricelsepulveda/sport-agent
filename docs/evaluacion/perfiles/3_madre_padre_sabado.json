@@ -23,6 +23,7 @@
     "fin": "14:00"
    }
   ],
-  "modo": "auto"
+  "modo": "auto",
+  "dirigidos": []
  }
 }

@@ -274,6 +274,7 @@ export function montarFormulario(datos: DatosWeb): Formulario {
           intensidad: opcion('intensidad'),
           objetivo: opcion('objetivo'),
           solo_con_cupos: campo('solo_con_cupos').checked,
+          dirigidos: marcados('dirigidos'),
           ahp: leerAhp(),
         } as PerfilEntrada,
       };

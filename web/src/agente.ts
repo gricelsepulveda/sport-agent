@@ -44,6 +44,13 @@ export function armarSolicitud(r: Resultado, datos: DatosWeb, pregunta: string) 
       estable: sensibilidad?.estable ?? null,
       escenarios_que_cambian: sensibilidad?.escenarios_que_cambian ?? [],
       sugerencias: filtros.sugerencias,
+      combinacion: filtros.combinacion && {
+        motivos: filtros.combinacion.motivos,
+        recupera: filtros.combinacion.recupera,
+        ejemplo: talleres.get(filtros.combinacion.ejemplo.id)!.nombre,
+        tiempo_max: filtros.combinacion.ejemplo.tiempo_max,
+        presupuesto_max: filtros.combinacion.ejemplo.presupuesto_max,
+      },
     },
     ...(pregunta.trim() ? { pregunta: pregunta.trim() } : {}),
   };

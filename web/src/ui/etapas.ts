@@ -10,7 +10,7 @@ import {
 const CAMPO: Record<string, string> = {
   celda: 'Zona (celda H3)', edad: 'Edad', tarifa: 'Tarifa', disponibilidad: 'Horario disponible',
   modo: 'Modo de viaje', excluidos: 'Deportes que no harías', presupuesto_max: 'Presupuesto mensual',
-  tiempo_max: 'Viaje máximo', solo_con_cupos: 'Solo con cupos', tiempo: 'Tiempo de viaje',
+  tiempo_max: 'Viaje máximo', solo_con_cupos: 'Solo con cupos', dirigidos: 'Incluye talleres dirigidos a', tiempo: 'Tiempo de viaje',
   precio: 'Precio', intensidad: 'Intensidad preferida', favoritos: 'Deportes favoritos', objetivo: 'Objetivo',
 };
 const CATEGORIA = { obligatorio: 'Obligatorio', desempeno: 'Desempeño', atractivo: 'Atractivo' };
@@ -25,11 +25,12 @@ function etapa(n: number, nombre: string, hallazgo: string, ...contenido: Node[]
 }
 
 function valorKano(campo: string, valor: string | number | boolean | null): string {
-  if (valor === null) return campo === 'presupuesto_max' ? 'Sin límite' : 'Sin preferencia';
+  if (valor === null) return campo === 'presupuesto_max' ? 'Sin límite' : campo === 'dirigidos' ? 'Ninguno' : 'Sin preferencia';
   if (typeof valor === 'boolean') return valor ? 'Sí' : 'No';
   const v = String(valor);
   switch (campo) {
     case 'presupuesto_max': return pesos(Number(valor));
+    case 'dirigidos': return v.replace('inclusivo', 'natación inclusiva');
     case 'tiempo_max': return `${v} min`;
     case 'tarifa': return TARIFA[v as keyof typeof TARIFA] ?? v;
     case 'modo': return MODO[v as keyof typeof MODO] ?? v;

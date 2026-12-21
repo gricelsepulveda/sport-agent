@@ -46,6 +46,7 @@
     "fin": "13:00"
    }
   ],
-  "modo": "pie"
+  "modo": "pie",
+  "dirigidos": []
  }
 }

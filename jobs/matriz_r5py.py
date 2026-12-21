@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -22,6 +23,9 @@ ap.add_argument("--procesos", type=int, default=4)
 ap.add_argument("--parte", help="uso interno: modo:franja:inicio:fin")
 ap.add_argument("--rehacer", action="store_true")
 ARGS = ap.parse_args()
+JAVA_BREW = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+if os.path.isdir(JAVA_BREW):
+    os.environ.setdefault("JAVA_HOME", JAVA_BREW)
 sys.argv = [sys.argv[0], "--max-memory", "4G"]  # r5py lee sus opciones de sys.argv
 import geopandas as gpd  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -76,7 +80,7 @@ def calcular(tareas):
             transport_modes=MODOS[modo], max_time=dt.timedelta(minutes=CORTE), speed_walking=VEL_PIE)
         ancho = pd.DataFrame(t).pivot(index="from_id", columns="to_id", values="travel_time").reindex(
             index=[c["id"] for c in origenes], columns=[r["id"] for r in recintos])
-        filas = [[None if pd.isna(v) else int(v) for v in fila] for fila in ancho.to_numpy()]
+        filas = [[None if pd.isna(v) or v > CORTE else int(v) for v in fila] for fila in ancho.to_numpy()]
         ruta_parte(modo, franja, a, b).write_text(json.dumps(filas))
         print(tarea, f"{time.time() - t0:.0f} s", flush=True)
 
@@ -99,7 +103,8 @@ def main():
     if any([h.wait() for h in hijos]):
         raise SystemExit("Falló alguna parte; vuelve a correr para retomar")
 
-    leer = lambda *t: json.loads(ruta_parte(*t).read_text())
+    # R5 puede devolver 61 por redondeo: se aplica el corte también al leer.
+    leer = lambda *t: [[v if v is not None and v <= CORTE else None for v in fila] for fila in json.loads(ruta_parte(*t).read_text())]
     minutos = {m: dict.fromkeys(FRANJAS, leer(m, "habil_tarde", 0, n)) for m in ("pie", "auto")}
     minutos["tp"] = {f: [fila for m, g, a, b in todo if (m, g) == ("tp", f) for fila in leer(m, g, a, b)] for f in FRANJAS}
     assert all(len(x) == n for m in minutos.values() for x in m.values())

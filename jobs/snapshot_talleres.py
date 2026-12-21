@@ -34,6 +34,10 @@ EXCLUIR = [(re.compile(p, re.I), motivo) for p, motivo in [
     (r"^Sala de M", "sala de máquinas"), (r"^Selecci[oó]n", "selección deportiva"),
     (r"^Academia Preferente", "inscripción excepcional"),
 ]]
+DIRIGIDO = [(re.compile(p, re.I), g) for p, g in [
+    (r"femenin|mujeres", "mujeres"), (r"masculin|varones", "hombres"),
+    (r"prenatal", "embarazo"), (r"inclusiv", "inclusivo"),
+]]
 CONTACTO = re.compile(r"\S+@\S+|\+?56\s?9[\s\d]{8,}|\b9\s?\d{4}\s?\d{4}\b")
 
 
@@ -97,6 +101,7 @@ def normalizar(t):
             "horarios": [{"dia": d, "inicio": b["inicio"], "fin": b["fin"]}
                          for b in h["bloques"] for d in b["dias"]],
             "gratis": t["esGratuito"], "precios": precios(t), "periodo_precio": "mensual",
+            "dirigido_a": next((g for p, g in DIRIGIDO if p.search(nombre)), None),
             "solo_tarjeta_vecino": t["soloTarjetaVecino"], "requiere_matricula": t["requiereMatricula"],
             "cupos_disponibles": None if h["cuposIlimitados"] else h["cuposDisponibles"],
             "actividades_inicio": fecha(t["actividadesInicio"]), "actividades_fin": fecha(t["actividadesFin"]),
@@ -135,6 +140,7 @@ def main():
         "talleres_unicos": len({t["taller_id"] for t in salida}), "registros": len(salida),
         "disciplinas": len({t["disciplina"] for t in salida}),
         "gratis": sum(t["gratis"] for t in salida),
+        "dirigidos_a_un_grupo": sum(t["dirigido_a"] is not None for t in salida),
         "sin_cupos": sum(t["cupos_disponibles"] == 0 for t in salida),
         "intensidad_api": dict(collections.Counter(t["intensidad_api"] for t in salida)),
         "intensidad_estimada": dict(collections.Counter(t["intensidad"] for t in salida)),

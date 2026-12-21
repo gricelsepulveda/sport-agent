@@ -259,3 +259,6 @@ tbody th { font-weight: 500; min-width: 10rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+.grupos-dirigidos { border: 0; padding: 0; margin: 0; }
+.grupos-dirigidos label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }

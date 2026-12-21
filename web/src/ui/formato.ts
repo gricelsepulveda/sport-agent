@@ -50,6 +50,7 @@ export const MOTIVO: Record<Motivo, string> = {
   sin_ubicacion: 'Recinto sin ubicación conocida',
   edad: 'Edad fuera de rango',
   excluida: 'Deporte que no harías',
+  dirigido: 'Dirigido a un grupo que no marcaste',
   tarjeta_vecino: 'Exige Tarjeta Vecino',
   horario: 'No calza con tu horario',
   presupuesto: 'Supera tu presupuesto',

@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION_AGENTE = '2.0';
+export const VERSION_AGENTE = '2.1';
 export const MODELO = 'deepseek-flash';
 export const MAX_BYTES = 24_000;
 const URL_DEEPSEEK = 'https://api.deepseek.com/chat/completions';
@@ -80,6 +80,7 @@ const PERFIL = objeto({
   intensidad: nulo(nivel),
   objetivo: nulo(uno('salud', 'socializar', 'competir', 'relajarse')),
   solo_con_cupos: booleano,
+  dirigidos: lista(uno('mujeres', 'hombres', 'embarazo', 'inclusivo'), 4),
   ahp: objeto({
     tiempo_precio: comparacion, tiempo_intensidad: comparacion, precio_intensidad: comparacion,
   }),
@@ -118,6 +119,13 @@ const RESULTADOS = objeto({
     recupera: numero(0, 10_000),
     valor_minimo: nulo(precio),
   }), 5),
+  combinacion: nulo(objeto({
+    motivos: lista(uno('excluida', 'horario', 'presupuesto', 'cupos', 'tiempo'), 5),
+    recupera: numero(0, 10_000),
+    ejemplo: texto(200),
+    tiempo_max: numero(0, 60),
+    presupuesto_max: precio,
+  })),
 });
 
 const UBICACION_PRECISA =

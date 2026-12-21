@@ -4,6 +4,8 @@ export type Nivel = 'baja' | 'moderada' | 'alta';
 export type Objetivo = 'salud' | 'socializar' | 'competir' | 'relajarse';
 export type Tarifa = 'vecino' | 'mayor60' | 'particular';
 export type Modo = 'pie' | 'auto' | 'tp';
+/** Grupo al que se dirige un taller, según su nombre. */
+export type Dirigido = 'mujeres' | 'hombres' | 'embarazo' | 'inclusivo';
 export type Franja = 'habil_tarde' | 'sabado' | 'domingo';
 
 export const FRANJAS: readonly Franja[] = ['habil_tarde', 'sabado', 'domingo'];
@@ -32,6 +34,7 @@ export interface Taller {
   objetivos: Objetivo[];
   horarios: Tramo[];
   gratis: boolean;
+  dirigido_a: Dirigido | null;
   precios: Record<Tarifa, number>;
   periodo_precio: string;
   solo_tarjeta_vecino: boolean;
@@ -88,6 +91,8 @@ export interface Perfil {
   intensidad: Nivel | null;
   objetivo: Objetivo | null;
   solo_con_cupos: boolean;
+  /** Grupos cuyos talleres pide incluir. Por defecto, ninguno. */
+  dirigidos: Dirigido[];
   ahp: ComparacionesAhp;
 }
 
@@ -102,7 +107,7 @@ export const CRITERIOS: readonly Criterio[] = ['tiempo', 'precio', 'intensidad']
 export type Terna = [number, number, number];
 
 export type Motivo =
-  | 'sin_ubicacion' | 'edad' | 'excluida' | 'tarjeta_vecino'
+  | 'sin_ubicacion' | 'edad' | 'excluida' | 'dirigido' | 'tarjeta_vecino'
   | 'horario' | 'presupuesto' | 'cupos' | 'tiempo';
 
 export interface FilaKano {
@@ -142,12 +147,21 @@ export interface Sugerencia {
   valor_minimo: number | null;
 }
 
+/** Cambio de varios motivos a la vez, cuando ninguno basta por sí solo. */
+export interface Combinacion {
+  motivos: Motivo[];
+  recupera: number;
+  /** Valores que necesita el taller más conveniente del grupo. */
+  ejemplo: { id: string; tiempo_max: number; presupuesto_max: number };
+}
+
 export interface TablaFiltros {
   total: number;
   factibles: Evaluado[];
   descartados: Evaluado[];
   conteo_motivos: Record<Motivo, number>;
   sugerencias: Sugerencia[];
+  combinacion: Combinacion | null;
 }
 
 export interface TablaAhp {

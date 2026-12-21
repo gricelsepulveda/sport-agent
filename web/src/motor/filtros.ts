@@ -1,11 +1,11 @@
 import type {
-  Datos, Evaluado, Factible, Franja, Motivo, Perfil, Sugerencia, TablaFiltros, Taller, Tramo,
+  Combinacion, Datos, Evaluado, Factible, Franja, Motivo, Perfil, Sugerencia, TablaFiltros, Taller, Tramo,
 } from './tipos.ts';
 
 const MOTIVOS: readonly Motivo[] = [
-  'sin_ubicacion', 'edad', 'excluida', 'tarjeta_vecino', 'horario', 'presupuesto', 'cupos', 'tiempo',
+  'sin_ubicacion', 'edad', 'excluida', 'dirigido', 'tarjeta_vecino', 'horario', 'presupuesto', 'cupos', 'tiempo',
 ];
-const NO_SUGERIBLES: readonly Motivo[] = ['edad', 'tarjeta_vecino', 'sin_ubicacion'];
+const NO_SUGERIBLES: readonly Motivo[] = ['edad', 'dirigido', 'tarjeta_vecino', 'sin_ubicacion'];
 
 /** Minutos por recinto desde una celda; null si no hay ruta o supera el corte. */
 export function buscadorMinutos(datos: Datos, celda: string, perfil: Perfil, franja: Franja) {
@@ -38,6 +38,7 @@ function motivosDeDescarte(
     m.push('edad');
   }
   if (p.excluidos.includes(t.disciplina)) m.push('excluida');
+  if (t.dirigido_a !== null && !p.dirigidos.includes(t.dirigido_a)) m.push('dirigido');
   if (t.solo_tarjeta_vecino && p.tarifa === 'particular') m.push('tarjeta_vecino');
   if (!calzaHorario(t.horarios, p.disponibilidad)) m.push('horario');
   if (p.presupuesto_max !== null && t.precios[p.tarifa] > p.presupuesto_max) m.push('presupuesto');
@@ -67,6 +68,26 @@ export function sugerir(descartados: Evaluado[]): Sugerencia[] {
   return salida.sort((a, b) => b.recupera - a.recupera);
 }
 
+/** El menor conjunto de motivos que, relajado a la vez, recupera talleres. */
+export function combinar(descartados: Evaluado[]): Combinacion | null {
+  const casos = descartados.filter((d) =>
+    d.minutos !== null && d.motivos.every((m) => !NO_SUGERIBLES.includes(m)));
+  if (!casos.length) return null;
+  const minimo = Math.min(...casos.map((c) => c.motivos.length));
+  const grupos = new Map<string, Evaluado[]>();
+  for (const c of casos.filter((x) => x.motivos.length === minimo)) {
+    const clave = [...c.motivos].sort().join(',');
+    grupos.set(clave, [...(grupos.get(clave) ?? []), c]);
+  }
+  const [clave, talleres] = [...grupos].sort(([a, x], [b, y]) => y.length - x.length || (a < b ? -1 : 1))[0]!;
+  const mejor = [...talleres].sort((a, b) =>
+    a.minutos! - b.minutos! || a.precio - b.precio || (a.id < b.id ? -1 : 1))[0]!;
+  return {
+    motivos: clave.split(',') as Motivo[], recupera: talleres.length,
+    ejemplo: { id: mejor.id, tiempo_max: mejor.minutos!, presupuesto_max: mejor.precio },
+  };
+}
+
 /** Etapa 2: aplica los filtros duros y conserva todos los motivos de descarte. */
 export function filtrar(
   datos: Datos, celda: string, perfil: Perfil, franja: Franja = perfil.franja,
@@ -82,6 +103,7 @@ export function filtrar(
     descartados: [],
     conteo_motivos: Object.fromEntries(MOTIVOS.map((m) => [m, 0])) as Record<Motivo, number>,
     sugerencias: [],
+    combinacion: null,
   };
 
   for (const taller of datos.talleres) {
@@ -100,6 +122,9 @@ export function filtrar(
       for (const m of motivos) tabla.conteo_motivos[m]++;
     }
   }
-  if (factibles.length === 0) tabla.sugerencias = sugerir(tabla.descartados);
+  if (factibles.length === 0) {
+    tabla.sugerencias = sugerir(tabla.descartados);
+    if (!tabla.sugerencias.length) tabla.combinacion = combinar(tabla.descartados);
+  }
   return { factibles, tabla };
 }

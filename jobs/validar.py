@@ -28,12 +28,6 @@ def plano(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).lower()
 
 
-def minuto(tm, celda, recinto, modo, franja):
-    if recinto not in tm["recintos"]:
-        return None
-    return tm["minutos"][modo][franja][tm["celdas"].index(celda)][tm["recintos"].index(recinto)]
-
-
 def factibles(p, celda, tm, franja):
     fila = tm["minutos"][p["modo"]][franja][tm["celdas"].index(celda)]
     minutos = dict(zip(tm["recintos"], fila))
@@ -45,6 +39,7 @@ def factibles(p, celda, tm, franja):
                 and (t["edad_min"] is None or p["edad"] >= t["edad_min"])
                 and (t["edad_max"] is None or p["edad"] <= t["edad_max"])
                 and t["disciplina"] not in p["excluidos"]
+                and (t["dirigido_a"] is None or t["dirigido_a"] in p["dirigidos"])
                 and not (t["solo_tarjeta_vecino"] and p["tarifa"] == "particular")
                 and (p["presupuesto_max"] is None or precio <= p["presupuesto_max"])
                 and not (p["solo_con_cupos"] and t["cupos_disponibles"] == 0)):
@@ -158,10 +153,11 @@ def main():
                           "celdas_top3_distinto": distintos, "celdas_primera_distinta": primero}
     robustez = {n: {"estado": ts[n]["estado"], "faltantes": ts[n]["kano"]["faltantes"],
                     "sugerencias": (ts[n]["filtros"] or {}).get("sugerencias"),
+                    "combinacion": (ts[n]["filtros"] or {}).get("combinacion"),
                     "motivos": (ts[n]["filtros"] or {}).get("conteo_motivos"), "recomendaciones": len(ts[n]["recomendaciones"])}
                 for n in casos if n[0] in "45"}
     minutos = comparar_minutos()
-    salida = {"fecha": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "version_agente": "2.0",
+    salida = {"fecha": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "version_agente": "2.1",
               "snapshot": leer("data/metadata.json")["talleres"]["fecha_snapshot"], "exactitud": exactitud,
               "robustez": robustez, "minutos_r5py_vs_simple": minutos, "top3_r5py_vs_simple": comparacion}
     (EVAL / "resultados.json").write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n")

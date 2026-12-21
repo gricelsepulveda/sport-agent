@@ -1,6 +1,6 @@
 import { armarSolicitud, pedirExplicacion } from '../agente.ts';
 import type { DatosWeb } from '../datos.ts';
-import type { Grupo, Resultado, Sugerencia, Taller } from '../motor/tipos.ts';
+import type { Combinacion, Grupo, Resultado, Sugerencia, Taller } from '../motor/tipos.ts';
 import { h, urlSegura } from './dom.ts';
 import { etapas } from './etapas.ts';
 import {
@@ -53,6 +53,7 @@ function tarjeta(g: Grupo, r: Resultado, datos: DatosWeb) {
         f.favorito && h('li', {}, 'Favorito'),
         f.objetivo && h('li', {}, `Objetivo: ${OBJETIVO[r.perfil!.objetivo!]} (supuesto)`),
         h('li', {}, `Intensidad ${NIVEL[t.intensidad]} (supuesto)`),
+        t.dirigido_a && h('li', {}, t.dirigido_a === 'inclusivo' ? 'Taller inclusivo' : `Dirigido a ${t.dirigido_a}`),
         t.solo_tarjeta_vecino && h('li', {}, 'Exige Tarjeta Vecino'),
         t.requiere_matricula && h('li', {}, 'Requiere matrícula'),
         robusta === true && h('li', {}, 'Se mantiene entre las 3 primeras'),
@@ -148,14 +149,32 @@ function textoSugerencia(s: Sugerencia): string {
   }
 }
 
+/** Qué habría que cambiar a la vez cuando un solo cambio no basta. */
+function textoCombinacion(c: Combinacion, datos: DatosWeb): string {
+  const cambios = c.motivos.map((m) => {
+    switch (m) {
+      case 'tiempo': return `viajar hasta ${c.ejemplo.tiempo_max} min`;
+      case 'presupuesto': return `subir el presupuesto a ${pesos(c.ejemplo.presupuesto_max)}`;
+      case 'horario': return 'agregar días u horas';
+      case 'cupos': return 'incluir talleres sin cupos';
+      default: return 'aceptar un deporte que descartaste';
+    }
+  });
+  const ejemplo = datos.talleres.find((t) => t.id === c.ejemplo.id)!.nombre;
+  return `Un solo cambio no basta. Tendrías que hacer todo esto a la vez: ${enumerar(cambios)}. ` +
+    `Así podrías llegar, por ejemplo, a «${ejemplo}».`;
+}
+
 function sinResultados(r: Resultado, datos: DatosWeb, acciones: Acciones): Node[] {
-  const { sugerencias } = r.filtros!;
+  const { sugerencias, combinacion } = r.filtros!;
   const aplicables = ['tiempo', 'presupuesto', 'cupos'];
   return [
     h('h2', { tabindex: -1 }, 'Ningún taller cumple todo lo que pides'),
     sugerencias.length
       ? h('p', {}, 'Con un solo cambio ya tendrías opciones:')
-      : h('p', {}, 'Un solo cambio no basta. Prueba relajando dos cosas a la vez, por ejemplo horario y tiempo de viaje.'),
+      : h('p', {}, combinacion
+        ? textoCombinacion(combinacion, datos)
+        : 'Ningún taller del ciclo calza con tu perfil, aunque cambies tus preferencias.'),
     h('ul', { class: 'sugerencias' }, ...sugerencias.map((s) => h('li', {},
       h('span', {}, textoSugerencia(s)),
       aplicables.includes(s.motivo) &&

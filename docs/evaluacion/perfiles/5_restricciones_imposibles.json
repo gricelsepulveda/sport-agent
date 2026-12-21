@@ -23,6 +23,7 @@
     "fin": "23:00"
    }
   ],
-  "modo": "pie"
+  "modo": "pie",
+  "dirigidos": []
  }
 }

@@ -42,7 +42,7 @@ describe('llamada al modelo', () => {
     const r = await post(solicitud('¿Por qué Yoga?'));
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
-      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.0',
+      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.1',
     });
     const [url, opciones] = fetchFalso.mock.calls[0]!;
     expect(url).toBe('https://api.deepseek.com/chat/completions');
@@ -53,7 +53,7 @@ describe('llamada al modelo', () => {
     });
     const [sistema, usuario] = cuerpo.messages;
     expect(sistema.role).toBe('system');
-    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.0');
+    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.1');
     expect(sistema.content).toMatch(/MODO ACTIVO: B$/);
     expect(sistema.content).not.toContain(CELDA);
     expect(usuario.content).toContain('<datos>');

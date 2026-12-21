@@ -14,6 +14,7 @@ Este documento es la referencia común del motor web (TypeScript) y de la verifi
   horarios: [{dia:"lunes".."domingo", inicio:"HH:MM", fin:"HH:MM"}],
   gratis: bool, precios: {vecino, mayor60, particular} (int CLP),
   periodo_precio: "mensual",
+  dirigido_a: "mujeres"|"hombres"|"embarazo"|"inclusivo"|null,  // según el nombre del taller
   solo_tarjeta_vecino: bool, requiere_matricula: bool,
   cupos_disponibles: int|null,   // null = sin límite
   actividades_inicio, actividades_fin: "AAAA-MM-DD"|null,
@@ -47,6 +48,7 @@ Fecha del snapshot, conteos y fuentes con su versión.
   presupuesto_max: int|null, intensidad: "baja"|"moderada"|"alta"|null,
   objetivo: "salud"|"socializar"|"competir"|"relajarse"|null,
   solo_con_cupos: bool (true),
+  dirigidos: ["mujeres"|"hombres"|"embarazo"|"inclusivo"] ([]),  // grupos que la persona pide incluir
   ahp: { tiempo_precio: 2, tiempo_intensidad: 3, precio_intensidad: 2 } }
 ```
 Obligatorios (Kano): celda, edad, tarifa, disponibilidad no vacía, modo. Si falta uno, el motor no calcula y devuelve cuáles faltan.
@@ -59,13 +61,16 @@ Obligatorios (Kano): celda, edad, tarifa, disponibilidad no vacía, modo. Si fal
 - `sin_ubicacion`: recinto sin coordenadas.
 - `edad`: edad < edad_min o edad > edad_max.
 - `excluida`: disciplina en `excluidos`.
+- `dirigido`: dirigido_a no es null y no está en `dirigidos`. No se pregunta ni se supone el género: la persona marca qué incluir.
 - `tarjeta_vecino`: solo_tarjeta_vecino y tarifa `particular`.
 - `horario`: alguna sesión no cabe entera en un tramo de `disponibilidad` del mismo día (deben caber todas, porque se paga el taller completo).
 - `presupuesto`: precio de la tarifa > presupuesto_max (si no es null).
 - `cupos`: solo_con_cupos y cupos_disponibles = 0.
 - `tiempo`: minutos null o > tiempo_max.
 
-Si quedan 0: para cada motivo, contar los talleres que se recuperarían al relajar solo ese motivo. Para `tiempo` y `presupuesto`, informar además el valor mínimo que recupera al menos uno. `edad`, `tarjeta_vecino` y `sin_ubicacion` no se sugieren.
+Si quedan 0: para cada motivo, contar los talleres que se recuperarían al relajar solo ese motivo. Para `tiempo` y `presupuesto`, informar además el valor mínimo que recupera al menos uno. `edad`, `tarjeta_vecino`, `dirigido` y `sin_ubicacion` no se sugieren.
+
+Si ningún cambio único basta, se informa una `combinacion`: entre los talleres con minutos no null cuyos motivos son todos sugeribles, los de menor cantidad de motivos; de ellos, el conjunto de motivos que recupera más talleres (empate: orden alfabético de los motivos unidos por coma). Lleva `motivos`, `recupera` y el `ejemplo` de menor (minutos, precio, id) con su `tiempo_max` y `presupuesto_max` necesarios. Es null si hay sugerencias simples o si nada se recupera.
 
 **3. AHP.** Orden: tiempo, precio, intensidad. Matriz recíproca con los 3 valores de `ahp`. Pesos = autovector principal normalizado a suma 1. λ = autovalor principal; CI = (λ − 3)/2; CR = CI/0,58. Si CR > 0,10, no se rankea y se pide revisar las comparaciones.
 

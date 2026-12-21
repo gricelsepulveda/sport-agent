@@ -14,7 +14,7 @@ for i in sorted(uso):
     salida.append({
         "id": i, "nombre": nombre, "direccion": direccion, "lat": lat, "lon": lon,
         "fuente_coordenada": None if lat is None else "Nominatim" if "Nominatim" in nota else "OpenStreetMap",
-        # exacta = el objeto de OSM es el recinto; lo demás espera confirmación en terreno
+        # exacta = el objeto de OSM es el recinto o se ubicó su dirección; lo demás espera confirmación en terreno
         "verificado": precision == "exacta", "nota": f"{precision}: {nota}",
     })
 (RAIZ / "data/recintos.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n")

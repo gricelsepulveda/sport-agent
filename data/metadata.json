@@ -33,14 +33,12 @@
   "recintos": {
     "total": 32,
     "por_precision": {
-      "aproximada": 19,
-      "exacta": 9,
-      "sin_dato": 4
+      "aproximada": 20,
+      "exacta": 12
     },
     "talleres_por_precision": {
-      "aproximada": 43,
-      "exacta": 281,
-      "sin_dato": 7
+      "aproximada": 44,
+      "exacta": 287
     }
   },
   "celdas": {
@@ -60,8 +58,8 @@
       "sabado": "2026-12-19T10:30",
       "domingo": "2026-12-20T10:30"
     },
-    "combinaciones": 62748,
-    "con_tiempo": 58971,
+    "combinaciones": 71712,
+    "con_tiempo": 67686,
     "osm": {
       "fuente": "https://download.geofabrik.de/south-america/chile/chile-261220.osm.pbf",
       "recorte_bbox": [

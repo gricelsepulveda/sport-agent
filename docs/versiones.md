@@ -26,7 +26,7 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 | La API marca intensidad «moderada» en casi todos los talleres | Intensidad estimada por disciplina, declarada como supuesto. El valor original se conserva en `intensidad_api` |
 | Una tarifa de adulto mayor igual a 0 significa «sin tarifa», no «gratis» (así lo trata el sitio oficial) | Se usa la tarifa vecino. Interpretarla como gratis habría distorsionado el ranking |
 | Muchos «recintos» de la API son programas, no lugares | El lugar se obtiene del nombre del taller y se ubica con OpenStreetMap |
-| 4 lugares no tienen ubicación pública confiable | Sus talleres no se recomiendan. No se inventan coordenadas |
+| 4 lugares no tienen ubicación pública confiable | Sus talleres quedaron fuera, sin inventar coordenadas, hasta tener las direcciones. Se agregaron el 21-dic-2026 |
 | Hay talleres sin cupos | Se descartan por defecto, y la persona puede cambiarlo |
 | El mismo taller se repite en varios horarios y llenaba el top 5 | Se agrupa por disciplina y recinto |
 | El transporte público del GTFS se define por frecuencias, y r5py lo simula con azar | La matriz se calcula una vez y se versiona como archivo |

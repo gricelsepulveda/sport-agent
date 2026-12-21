@@ -4,7 +4,7 @@ La API publica como "recinto" muchas veces un programa ("Deporte Vecinal", "Escu
 Abiertas") y no un lugar; el lugar real viene en el nombre del taller, después de "/".
 Esta tabla se armó a mano contrastando el nombre con OpenStreetMap (extracto Geofabrik
 2026-12-20) y Nominatim. Precisión:
-  exacta      el objeto de OSM es el recinto
+  exacta      el objeto de OSM es el recinto, o se ubicó su dirección con número
   aproximada  se usó el centro del barrio, la villa o la calle (error típico: 100 a 300 m)
   sin_dato    no se encontró una ubicación pública confiable; no se inventa
 """
@@ -41,10 +41,10 @@ LUGARES = {
     "salvador-cruz-gana": ("Villa Salvador Cruz Gana", "Villa Salvador Cruz Gana", -33.46718, -70.61829, "aproximada", "node 12154611128, centro de la villa"),
     "puquios": ("Cancha Puquios", "Calle Puquíos", -33.47145, -70.58898, "aproximada", "Nominatim, calle Puquíos"),
     "plaza-zanartu": ("Plaza Zañartu", "Plaza Zañartu", -33.47261, -70.60558, "exacta", "way 24742595"),
-    "villa-alemana": ("JJVV Villa Alemana", None, None, None, "sin_dato", "sin ubicación pública confiable"),
-    "kutral": ("Cancha Kutral", None, None, None, "sin_dato", "sin ubicación pública confiable"),
-    "plaza-nunoa-sur": ("Plaza Ñuñoa Sur", None, None, None, "sin_dato", "sin ubicación pública confiable"),
-    "jjvv-irarrazaval": ("JJVV Irarrázaval", None, None, None, "sin_dato", "sin ubicación pública confiable"),
+    "villa-alemana": ("JJVV Villa Alemana", "Los Tres Antonios 868, interior", -33.46261, -70.60371, "exacta", "dirección informada por la autora, ubicada con Nominatim"),
+    "kutral": ("Cancha Kutral", "Pasaje 37", -33.47040, -70.57919, "aproximada", "calle informada por la autora, sin número; Nominatim. Hay una cancha sin nombre a unos 80 m (way 638887837)"),
+    "plaza-nunoa-sur": ("Plaza Ñuñoa Sur", "Plaza Ñuñoa, lado sur de Av. Irarrázaval", -33.45606, -70.59392, "exacta", "way 23591946; sector informado por la autora, tiene pista de patinaje"),
+    "jjvv-irarrazaval": ("JJVV N.º 8 Irarrázaval", "Av. Ricardo Lyon 2856 A", -33.44726, -70.60247, "exacta", "dirección informada por la autora, ubicada con Nominatim"),
 }
 
 # Se prueba en orden sobre el nombre del taller.

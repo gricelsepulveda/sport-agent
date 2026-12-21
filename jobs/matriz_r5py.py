@@ -7,6 +7,7 @@ Requiere Java 21 (JAVA_HOME) y, en data/raw/: santiago.osm.pbf y gtfs_dtpm.zip.
 El GTFS de DTPM define los servicios por frecuencia, así que R5 simula muchas salidas
 posibles y toma la mediana. Es lento y usa un solo hilo, por eso los orígenes se reparten
 en partes que corren en procesos separados y quedan en data/raw/partes/ (reanudable).
+Si se agregan recintos, se calculan solo esos (un grupo nuevo) y los demás no cambian.
 """
 import argparse
 import datetime as dt
@@ -20,7 +21,7 @@ import time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--procesos", type=int, default=4)
-ap.add_argument("--parte", help="uso interno: modo:franja:inicio:fin")
+ap.add_argument("--parte", help="uso interno: grupo:modo:franja:inicio:fin")
 ap.add_argument("--rehacer", action="store_true")
 ARGS = ap.parse_args()
 JAVA_BREW = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
@@ -60,19 +61,35 @@ def cargar():
     return celdas, recintos
 
 
-def ruta_parte(modo, franja, a, b):
-    return PARTES / f"{modo}_{franja}_{a:03d}_{b:03d}.json"
+def cargar_grupos(recintos):
+    """Grupos de recintos calculados juntos, con sus coordenadas. Los nuevos forman otro grupo."""
+    ruta = PARTES / "grupos.json"
+    grupos = json.loads(ruta.read_text()) if ruta.exists() and not ARGS.rehacer else []
+    hechos = {i: c for g in grupos for i, c in g.items()}
+    actual = {r["id"]: [r["lat"], r["lon"]] for r in recintos}
+    if any(actual.get(i, c) != c for i, c in hechos.items()):
+        raise SystemExit("Cambió la coordenada de un recinto ya calculado: usa --rehacer")
+    if nuevos := {i: c for i, c in actual.items() if i not in hechos}:
+        grupos.append(nuevos)
+        ruta.write_text(json.dumps(grupos, indent=1))
+    return grupos
+
+
+def ruta_parte(grupo, modo, franja, a, b):
+    return PARTES / f"{f'g{grupo}_' if grupo else ''}{modo}_{franja}_{a:03d}_{b:03d}.json"
 
 
 def calcular(tareas):
     """Proceso hijo: carga la red una vez y calcula sus partes."""
-    celdas, recintos = cargar()
+    celdas, _ = cargar()
+    grupos = json.loads((PARTES / "grupos.json").read_text())
     # El GTFS trae nodos interiores de estaciones (location_type 3) sin stop_name; la norma
     # lo permite, pero R5 lo marca como error. No afecta paraderos ni horarios.
     red = r5py.TransportNetwork(str(OSM), [str(GTFS)], allow_errors=True)
     for tarea in tareas:
-        modo, franja, a, b = tarea.split(":")
-        a, b = int(a), int(b)
+        g, modo, franja, a, b = tarea.split(":")
+        g, a, b = int(g), int(a), int(b)
+        recintos = [{"id": i, "lat": c[0], "lon": c[1]} for i, c in grupos[g].items()]
         t0, origenes = time.time(), celdas[a:b]
         t = r5py.TravelTimeMatrix(
             red, origins=puntos(origenes), destinations=puntos(recintos), snap_to_network=True,
@@ -81,7 +98,7 @@ def calcular(tareas):
         ancho = pd.DataFrame(t).pivot(index="from_id", columns="to_id", values="travel_time").reindex(
             index=[c["id"] for c in origenes], columns=[r["id"] for r in recintos])
         filas = [[None if pd.isna(v) or v > CORTE else int(v) for v in fila] for fila in ancho.to_numpy()]
-        ruta_parte(modo, franja, a, b).write_text(json.dumps(filas))
+        ruta_parte(g, modo, franja, a, b).write_text(json.dumps(filas))
         print(tarea, f"{time.time() - t0:.0f} s", flush=True)
 
 
@@ -89,10 +106,10 @@ def main():
     PARTES.mkdir(parents=True, exist_ok=True)
     celdas, recintos = cargar()
     ids_c, ids_r = [c["id"] for c in celdas], [r["id"] for r in recintos]
-    n = len(celdas)
+    n, grupos = len(celdas), cargar_grupos(recintos)
     # A pie y en auto (sin tráfico) el tiempo no depende de la hora: una sola franja.
-    todo = [(m, "habil_tarde", 0, n) for m in ("pie", "auto")]
-    todo += [("tp", f, a, min(a + TAMANO, n)) for a in range(0, n, TAMANO) for f in FRANJAS]
+    todo = [(g, m, "habil_tarde", 0, n) for g in range(len(grupos)) for m in ("pie", "auto")]
+    todo += [(g, "tp", f, a, min(a + TAMANO, n)) for g in range(len(grupos)) for a in range(0, n, TAMANO) for f in FRANJAS]
     faltan = [t for t in todo if ARGS.rehacer or not ruta_parte(*t).exists()]
     print(f"{len(faltan)} de {len(todo)} partes por calcular", flush=True)
     hijos = []
@@ -105,8 +122,14 @@ def main():
 
     # R5 puede devolver 61 por redondeo: se aplica el corte también al leer.
     leer = lambda *t: [[v if v is not None and v <= CORTE else None for v in fila] for fila in json.loads(ruta_parte(*t).read_text())]
-    minutos = {m: dict.fromkeys(FRANJAS, leer(m, "habil_tarde", 0, n)) for m in ("pie", "auto")}
-    minutos["tp"] = {f: [fila for m, g, a, b in todo if (m, g) == ("tp", f) for fila in leer(m, g, a, b)] for f in FRANJAS}
+    columna = {i: k for k, i in enumerate(i for g in grupos for i in g)}
+
+    def unir(modo, franja):
+        lados = [[fila for t in todo if t[:3] == (g, modo, franja) for fila in leer(*t)] for g in range(len(grupos))]
+        return [[junta[columna[i]] for i in ids_r] for junta in (sum(p, []) for p in zip(*lados, strict=True))]
+
+    minutos = {m: dict.fromkeys(FRANJAS, unir(m, "habil_tarde")) for m in ("pie", "auto")}
+    minutos["tp"] = {f: unir("tp", f) for f in FRANJAS}
     assert all(len(x) == n for m in minutos.values() for x in m.values())
     (RAIZ / "data/tiempos.json").write_text(json.dumps(
         {"corte_min": CORTE, "modos": list(MODOS), "franjas": list(FRANJAS), "celdas": ids_c, "recintos": ids_r,

@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-21T19:20:17-03:00",
+  "fecha": "2026-12-21T19:45:27-03:00",
   "version_agente": "2.1",
   "snapshot": "2026-12-21T18:55:07-03:00",
   "exactitud": {
     "1_persona_mayor": {
-      "factibles": 62,
+      "factibles": 65,
       "mismos_factibles": true,
       "pesos": [
         0.3333,
@@ -16,17 +16,19 @@
       "dif_max_pesos": 1.6653345369377348e-16,
       "top3": [
         "Yoga|villa-frei",
-        "Gimnasia personas mayores|jjvv-ramon-cruz",
-        "Yoga|micalvi"
+        "Yoga|villa-alemana",
+        "Gimnasia personas mayores|jjvv-ramon-cruz"
       ],
       "top3_identico": true,
       "orden_completo_identico": true,
-      "escenarios_que_cambian": [],
+      "escenarios_que_cambian": [
+        "tiempo_menos_20"
+      ],
       "sensibilidad_identica": true,
       "aprueba": true
     },
     "2_estudiante": {
-      "factibles": 80,
+      "factibles": 81,
       "mismos_factibles": true,
       "pesos": [
         0.297,
@@ -34,7 +36,7 @@
         0.1634
       ],
       "cr": 0.0079,
-      "dif_max_puntaje": 2.220446049250313e-16,
+      "dif_max_puntaje": 3.3306690738754696e-16,
       "dif_max_pesos": 5.551115123125783e-17,
       "top3": [
         "Básquetbol|brigida-walker",
@@ -95,7 +97,7 @@
           "horario",
           "tiempo"
         ],
-        "recupera": 41,
+        "recupera": 42,
         "ejemplo": {
           "id": "6939933288160710294113f1",
           "tiempo_max": 17,
@@ -103,7 +105,7 @@
         }
       },
       "motivos": {
-        "sin_ubicacion": 7,
+        "sin_ubicacion": 0,
         "edad": 146,
         "excluida": 0,
         "dirigido": 10,
@@ -111,30 +113,30 @@
         "horario": 331,
         "presupuesto": 218,
         "cupos": 87,
-        "tiempo": 331
+        "tiempo": 329
       },
       "recomendaciones": 0
     }
   },
   "minutos_r5py_vs_simple": {
     "pie": {
-      "pares": 5352,
+      "pares": 6230,
       "sesgo_simple_menos_r5py": 2.0,
-      "error_absoluto_medio": 2.5,
+      "error_absoluto_medio": 2.6,
       "p90_error_absoluto": 6.0,
       "max_error_absoluto": 13
     },
     "auto": {
-      "pares": 6972,
+      "pares": 7968,
       "sesgo_simple_menos_r5py": 0.9,
       "error_absoluto_medio": 1.7,
       "p90_error_absoluto": 4.0,
       "max_error_absoluto": 8
     },
     "tp": {
-      "pares": 6972,
-      "sesgo_simple_menos_r5py": -3.9,
-      "error_absoluto_medio": 5.2,
+      "pares": 7968,
+      "sesgo_simple_menos_r5py": -3.8,
+      "error_absoluto_medio": 5.0,
       "p90_error_absoluto": 10.0,
       "max_error_absoluto": 19
     }
@@ -143,17 +145,17 @@
     "1_persona_mayor": {
       "top3_r5py": [
         "Yoga|villa-frei",
-        "Gimnasia personas mayores|jjvv-ramon-cruz",
-        "Yoga|micalvi"
+        "Yoga|villa-alemana",
+        "Gimnasia personas mayores|jjvv-ramon-cruz"
       ],
       "top3_simple": [
+        "Yoga|villa-alemana",
         "Yoga|villa-frei",
-        "Yoga|polideportivo",
-        "Chikung|polideportivo"
+        "Gimnasia personas mayores|jjvv-irarrazaval"
       ],
       "celdas_con_opciones": 249,
-      "celdas_top3_distinto": 61,
-      "celdas_primera_distinta": 31
+      "celdas_top3_distinto": 68,
+      "celdas_primera_distinta": 28
     },
     "2_estudiante": {
       "top3_r5py": [
@@ -167,7 +169,7 @@
         "Running|estadio-nacional"
       ],
       "celdas_con_opciones": 249,
-      "celdas_top3_distinto": 175,
+      "celdas_top3_distinto": 182,
       "celdas_primera_distinta": 56
     },
     "3_madre_padre_sabado": {

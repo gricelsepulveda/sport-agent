@@ -91,13 +91,13 @@
  },
  {
   "id": "jjvv-irarrazaval",
-  "nombre": "JJVV Irarrázaval",
-  "direccion": null,
-  "lat": null,
-  "lon": null,
-  "fuente_coordenada": null,
-  "verificado": false,
-  "nota": "sin_dato: sin ubicación pública confiable"
+  "nombre": "JJVV N.º 8 Irarrázaval",
+  "direccion": "Av. Ricardo Lyon 2856 A",
+  "lat": -33.44726,
+  "lon": -70.60247,
+  "fuente_coordenada": "Nominatim",
+  "verificado": true,
+  "nota": "exacta: dirección informada por la autora, ubicada con Nominatim"
  },
  {
   "id": "jjvv-los-jardines",
@@ -122,12 +122,12 @@
  {
   "id": "kutral",
   "nombre": "Cancha Kutral",
-  "direccion": null,
-  "lat": null,
-  "lon": null,
-  "fuente_coordenada": null,
+  "direccion": "Pasaje 37",
+  "lat": -33.4704,
+  "lon": -70.57919,
+  "fuente_coordenada": "Nominatim",
   "verificado": false,
-  "nota": "sin_dato: sin ubicación pública confiable"
+  "nota": "aproximada: calle informada por la autora, sin número; Nominatim. Hay una cancha sin nombre a unos 80 m (way 638887837)"
  },
  {
   "id": "liceo-7",
@@ -202,12 +202,12 @@
  {
   "id": "plaza-nunoa-sur",
   "nombre": "Plaza Ñuñoa Sur",
-  "direccion": null,
-  "lat": null,
-  "lon": null,
-  "fuente_coordenada": null,
-  "verificado": false,
-  "nota": "sin_dato: sin ubicación pública confiable"
+  "direccion": "Plaza Ñuñoa, lado sur de Av. Irarrázaval",
+  "lat": -33.45606,
+  "lon": -70.59392,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 23591946; sector informado por la autora, tiene pista de patinaje"
  },
  {
   "id": "plaza-zanartu",
@@ -292,12 +292,12 @@
  {
   "id": "villa-alemana",
   "nombre": "JJVV Villa Alemana",
-  "direccion": null,
-  "lat": null,
-  "lon": null,
-  "fuente_coordenada": null,
-  "verificado": false,
-  "nota": "sin_dato: sin ubicación pública confiable"
+  "direccion": "Los Tres Antonios 868, interior",
+  "lat": -33.46261,
+  "lon": -70.60371,
+  "fuente_coordenada": "Nominatim",
+  "verificado": true,
+  "nota": "exacta: dirección informada por la autora, ubicada con Nominatim"
  },
  {
   "id": "villa-frei",

@@ -28,6 +28,8 @@ beforeEach(() => {
   fetchFalso.mockReset().mockImplementation(async () => respuestaModelo());
   vi.stubGlobal('fetch', fetchFalso);
   vi.stubEnv('DEEPSEEK_API_KEY', 'clave-de-prueba');
+  vi.stubEnv('LLM_BASE_URL', '');
+  vi.stubEnv('LLM_MODEL', '');
   consola.forEach((m) => vi.spyOn(console, m));
 });
 afterEach(() => {
@@ -42,22 +44,30 @@ describe('llamada al modelo', () => {
     const r = await post(solicitud('¿Por qué Yoga?'));
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
-      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.1',
+      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.2',
     });
     const [url, opciones] = fetchFalso.mock.calls[0]!;
-    expect(url).toBe('https://api.deepseek.com/chat/completions');
+    expect(url).toBe('https://api.deploy.com/api/v1/chat/completions');
     expect((opciones!.headers as Record<string, string>).authorization).toBe('Bearer clave-de-prueba');
     const cuerpo = JSON.parse(opciones!.body as string);
     expect(cuerpo).toMatchObject({
-      model: 'deepseek-flash', thinking: { type: 'disabled' }, temperature: 0.2,
+      model: 'deepseek-ai/deepseek-v4.1-flash-1214', reasoning_effort: 'none', temperature: 0.2,
     });
     const [sistema, usuario] = cuerpo.messages;
     expect(sistema.role).toBe('system');
-    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.1');
-    expect(sistema.content).toMatch(/MODO ACTIVO: B$/);
+    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.2');
     expect(sistema.content).not.toContain(CELDA);
     expect(usuario.content).toContain('<datos>');
     expect(usuario.content).toContain('¿Por qué Yoga?');
+  });
+
+  it('permite cambiar proveedor y modelo por entorno', async () => {
+    vi.stubEnv('LLM_BASE_URL', 'https://otro.test/v1/');
+    vi.stubEnv('LLM_MODEL', 'otro-modelo');
+    await post(solicitud(''));
+    const [url, opciones] = fetchFalso.mock.calls[0]!;
+    expect(url).toBe('https://otro.test/v1/chat/completions');
+    expect(JSON.parse(opciones!.body as string).model).toBe('otro-modelo');
   });
 
   it('la pregunta no puede cerrar los delimitadores', async () => {

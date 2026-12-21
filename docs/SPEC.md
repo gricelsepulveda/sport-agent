@@ -53,14 +53,14 @@ Plantilla de la diapositiva 17 de `2.Diseno_de_agentes_metodologicos` y diaposit
 - Restricciones: no inventar talleres, horarios, precios ni tiempos; usar solo los datos entregados; distinguir evidencia, inferencia y supuesto; derivar la inscripción al sitio oficial; no pedir datos personales.
 - Interacción: preguntar por datos obligatorios faltantes (Kano: obligatorios) antes de avanzar.
 - Formato de salida: tabla del ranking + explicación breve + estabilidad (sensibilidad) + supuestos.
-Debe servir en dos modos: (a) **v1.0 en el chat web de DeepSeek** (se pega el prompt y se adjuntan los JSON) y cálculo hecho por el modelo (documentar sus límites), (b) **v2.0 web**, donde recibe los resultados ya calculados y solo explica.
+El modelo recibe los resultados ya calculados y solo explica. `prompts/prompt-v1.0.md` es la línea base en que el modelo hace los cálculos. No se usa ningún chat externo.
 
 ## Paso 6. Web (`web/`) y función (`netlify/`)
 - Formulario accesible (labels, teclado, lectores de pantalla): edad o rango etario, deportes favoritos, deportes que no haría, días y horas disponibles, modo de transporte, tiempo máximo de viaje (default 30 min), franja (default `habil_tarde`), tipo de tarifa (vecina/o con Tarjeta Vecino, 60+, particular), presupuesto mensual, intensidad preferida (baja/media/alta), objetivo (salud, socializar, competir, relajarse).
 - Ubicación: botón "usar mi ubicación" (Geolocation API) o campo dirección (Nominatim desde el navegador). Convertir a celda H3 res 9 con `h3-js`. Si la celda no está en la matriz: mensaje "fuera de cobertura".
 - Motor en TypeScript, puro y con pruebas unitarias (vitest): Kano (clasificación de criterios) → filtros duros (con motivo de descarte y sugerencia de qué relajar si quedan 0) → AHP (comparaciones por pares con valores por defecto editables tiempo > precio > intensidad, razón de consistencia, CR ≤ 0,10) → TOPSIS (criterios: tiempo, precio, ajuste de intensidad; bonificación Kano por favoritos/objetivo, documentada) → sensibilidad (peso del tiempo ±20% y cambio de franja; marcar recomendación "estable" o "frágil").
 - Mostrar al usuario las tablas intermedias de cada etapa (para el video y el informe) y el ranking final.
-- `netlify/functions/agente.mts`: recibe `{celda, perfil_sin_ubicacion, resultados}`; agrega el prompt maestro como instrucción de sistema; llama a la API de DeepSeek con `process.env.DEEPSEEK_API_KEY` (API compatible con OpenAI, `https://api.deepseek.com`, modelo `deepseek-flash`; la API es de pago por uso); devuelve la explicación. Validar tamaño de entrada, sin logs de datos del usuario.
+- `netlify/functions/agente.mts`: recibe `{celda, perfil_sin_ubicacion, resultados}`; agrega el prompt maestro como instrucción de sistema; llama al modelo DeepSeek alojado en Deploy (ex Hive, API compatible con OpenAI) con `process.env.DEEPSEEK_API_KEY`; devuelve la explicación. Proveedor y modelo configurables (ver `contratos.md`). Validar tamaño de entrada, sin logs de datos del usuario.
 - `netlify.toml` listo; probar con `netlify dev` si la CLI está disponible. **No** hacer deploy.
 
 ## Paso 7. Evaluación (`jobs/validar.py`, `docs/evaluacion/`)
@@ -72,7 +72,7 @@ Protocolo definido antes de ver resultados (diapositivas 11–12 de la tarea):
 - Registrar entradas, salidas, versión del agente, modelo y fecha en `docs/evaluacion/resultados.md` y CSV.
 
 ## Paso 8. Registro de versiones (`docs/versiones.md`)
-v1.0 (chat web de DeepSeek, 3 métodos, prueba simple) → v1.1 (5 métodos con contratos, datos reales, correcciones) → v2.0 (web + evaluación). Anotar qué cambió y por qué en cada una, con capturas cuando existan.
+v1.0 (línea base: el modelo calcula 3 métodos vía API) → v2.0 (5 métodos en código, web) → v2.1 y siguientes (correcciones de la evaluación). Anotar qué cambió y por qué, y qué se corrió de verdad.
 
 ## Al terminar
 Resumen en `docs/ESTADO.md`: qué quedó hecho, qué falló o quedó pendiente, comandos para correr todo, y cifras clave (talleres, recintos, celdas, filas de la matriz, resultados de evaluación).

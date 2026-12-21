@@ -10,6 +10,9 @@ Definido el 21-dic-2026, antes de ver resultados. El orden queda registrado en g
 | Robustez | ¿Se detiene cuando no debe recomendar? | Estado devuelto en 2 casos adversarios | Pide el dato faltante, o informa 0 opciones y qué relajar; sin recomendaciones |
 | r5py frente a estimación plana | ¿Vale la pena la matriz r5py? | Diferencia de minutos; cambio del top 3 | Es descriptiva: no tiene umbral |
 | Repetibilidad del modelo | ¿DeepSeek respeta el ranking y no inventa? | 3 respuestas al mismo caso: primera opción correcta, disciplinas y cifras presentes en los datos | 3 de 3 sin invenciones ni cambio de orden |
+| Línea base v1.0 | ¿Qué pasa si el modelo hace los cálculos? | 3 casos × 2 repeticiones, sin y con razonamiento, contra los mismos 3 métodos en código: talleres que no cumplen, inventados y top 3 | Es descriptiva: no tiene umbral |
+
+La línea base se agregó después de las demás pruebas, y antes de correrla. La v1.0 no es anterior a la v2.x: se ejecutó después, como comparación.
 
 La referencia de exactitud verifica el cálculo, no si la recomendación le gusta a la persona. Eso requeriría evaluación con usuarios.
 

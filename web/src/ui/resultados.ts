@@ -128,7 +128,7 @@ function seccionAgente(r: Resultado, datos: DatosWeb) {
       h('label', { for: 'pregunta' }, 'Tu pregunta (opcional)'),
       pregunta,
       h('p', { id: 'ayuda-pregunta', class: 'ayuda' },
-        'Se envían a DeepSeek tu perfil, tu zona aproximada y estos resultados. No escribas datos personales.'),
+        'Tu perfil, tu zona aproximada y estos resultados se envían a un modelo DeepSeek alojado en Deploy, en Estados Unidos. No escribas datos personales.'),
       boton),
     respuesta);
 }

@@ -1,15 +1,16 @@
 /**
- * POST /api/agente: envía a DeepSeek los resultados ya calculados para que los explique.
+ * POST /api/agente: envía al modelo DeepSeek los resultados ya calculados para que los explique.
  * No registra nada: los errores salen con un mensaje genérico y sin detalles internos.
  */
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION_AGENTE = '2.1';
-export const MODELO = 'deepseek-flash';
+export const VERSION_AGENTE = '2.2';
 export const MAX_BYTES = 24_000;
-const URL_DEEPSEEK = 'https://api.deepseek.com/chat/completions';
+/** Modelo DeepSeek alojado en Deploy (ex Hive), API compatible con OpenAI. Se cambia por entorno. */
+export const MODELO = 'deepseek-ai/deepseek-v4.1-flash-1214';
+const BASE_URL = 'https://api.deploy.com/api/v1';
 const TIMEOUT_MS = 20_000;
 const MAX_TOKENS = 900;
 
@@ -194,7 +195,7 @@ const comoDato = (v: unknown) => JSON.stringify(v).replaceAll('<', '\\u003c');
 
 export function armarMensajes(prompt: string, { celda, perfil, resultados, pregunta }: Entrada) {
   return [
-    { role: 'system', content: `${prompt}\n\nMODO ACTIVO: B` },
+    { role: 'system', content: prompt },
     {
       role: 'user',
       content: [
@@ -228,13 +229,15 @@ async function leerCuerpo(req: Request): Promise<unknown> {
 
 async function consultarModelo(clave: string, mensajes: object[]) {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
+  const base = (process.env.LLM_BASE_URL || BASE_URL).replace(/\/+$/, '');
+  const modelo = process.env.LLM_MODEL || MODELO;
   try {
-    const r = await fetch(URL_DEEPSEEK, {
+    const r = await fetch(`${base}/chat/completions`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${clave}` },
       body: JSON.stringify({
-        model: MODELO, messages: mensajes, thinking: { type: 'disabled' },
-        temperature: 0.2, max_tokens: MAX_TOKENS, stream: false,
+        model: modelo, messages: mensajes, reasoning_effort: 'none',
+        temperature: 0.2, max_completion_tokens: MAX_TOKENS, stream: false,
       }),
       signal,
     });
@@ -246,7 +249,7 @@ async function consultarModelo(clave: string, mensajes: object[]) {
     if (typeof contenido !== 'string' || !contenido.trim()) throw new Error('respuesta vacía');
     return {
       texto: contenido.trim(),
-      modelo: typeof datos.model === 'string' ? datos.model : MODELO,
+      modelo: typeof datos.model === 'string' ? datos.model : modelo,
     };
   } catch {
     throw signal.aborted

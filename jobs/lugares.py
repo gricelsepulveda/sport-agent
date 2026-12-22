@@ -23,7 +23,7 @@ LUGARES = {
     "parque-ramon-cruz": ("Parque Ramón Cruz", "Parque Alcalde Ramón Cruz", -33.45611, -70.58089, "exacta", "way 24400652"),
     "los-jardines": ("Cancha Los Jardines", "Villa Los Jardines", -33.47315, -70.58463, "exacta", "way 406319480, Estadio Los Jardines"),
     "jjvv-los-jardines": ("JJVV Los Jardines", "Villa Los Jardines", -33.47187, -70.58427, "aproximada", "node 4438191184, centro de la villa"),
-    "persona-mayor": ("Departamento de la Persona Mayor", "Av. Grecia 4363 (probable)", -33.46600, -70.58779, "aproximada", "way 975520101, Centro Integral de la Persona Mayor; supuesto por confirmar"),
+    "persona-mayor": ("Departamento de la Persona Mayor", "Av. Grecia 4369", -33.46636, -70.58812, "exacta", "dirección confirmada por la autora; node 11186685241"),
     "los-alerces": ("JJVV Los Alerces", "Villa Los Alerces", -33.47183, -70.59412, "aproximada", "node 11781895944, centro de la villa"),
     "amapolas": ("Sector Amapolas", "Amapolas 4899 y alrededores", -33.44036, -70.57956, "aproximada", "way 916518403, Colegio Amapolas como referencia"),
     "gorostiaga": ("JJVV Gorostiaga", "Parque Gorostiaga", -33.44899, -70.58298, "aproximada", "way 187025924, parque como referencia"),

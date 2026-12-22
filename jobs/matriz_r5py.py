@@ -7,7 +7,7 @@ Requiere Java 21 (JAVA_HOME) y, en data/raw/: santiago.osm.pbf y gtfs_dtpm.zip.
 El GTFS de DTPM define los servicios por frecuencia, así que R5 simula muchas salidas
 posibles y toma la mediana. Es lento y usa un solo hilo, por eso los orígenes se reparten
 en partes que corren en procesos separados y quedan en data/raw/partes/ (reanudable).
-Si se agregan recintos, se calculan solo esos (un grupo nuevo) y los demás no cambian.
+Si se agregan o mueven recintos, se calculan solo esos (un grupo nuevo) y los demás no cambian.
 """
 import argparse
 import datetime as dt
@@ -67,9 +67,8 @@ def cargar_grupos(recintos):
     grupos = json.loads(ruta.read_text()) if ruta.exists() and not ARGS.rehacer else []
     hechos = {i: c for g in grupos for i, c in g.items()}
     actual = {r["id"]: [r["lat"], r["lon"]] for r in recintos}
-    if any(actual.get(i, c) != c for i, c in hechos.items()):
-        raise SystemExit("Cambió la coordenada de un recinto ya calculado: usa --rehacer")
-    if nuevos := {i: c for i, c in actual.items() if i not in hechos}:
+    # Un recinto que cambió de coordenada se calcula de nuevo; al unir manda su último grupo.
+    if nuevos := {i: c for i, c in actual.items() if hechos.get(i) != c}:
         grupos.append(nuevos)
         ruta.write_text(json.dumps(grupos, indent=1))
     return grupos

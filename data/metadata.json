@@ -33,12 +33,12 @@
   "recintos": {
     "total": 32,
     "por_precision": {
-      "aproximada": 20,
-      "exacta": 12
+      "aproximada": 19,
+      "exacta": 13
     },
     "talleres_por_precision": {
-      "aproximada": 44,
-      "exacta": 287
+      "aproximada": 40,
+      "exacta": 291
     }
   },
   "celdas": {

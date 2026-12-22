@@ -192,12 +192,12 @@
  {
   "id": "persona-mayor",
   "nombre": "Departamento de la Persona Mayor",
-  "direccion": "Av. Grecia 4363 (probable)",
-  "lat": -33.466,
-  "lon": -70.58779,
+  "direccion": "Av. Grecia 4369",
+  "lat": -33.46636,
+  "lon": -70.58812,
   "fuente_coordenada": "OpenStreetMap",
-  "verificado": false,
-  "nota": "aproximada: way 975520101, Centro Integral de la Persona Mayor; supuesto por confirmar"
+  "verificado": true,
+  "nota": "exacta: dirección confirmada por la autora; node 11186685241"
  },
  {
   "id": "plaza-nunoa-sur",

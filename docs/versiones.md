@@ -4,20 +4,23 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 
 | Versión | Qué es | Métodos | Estado |
 |---|---|---|---|
-| v1.0 | Línea base: el modelo hace los cálculos, vía API | Filtros, AHP y TOPSIS | **Preparada, sin ejecutar.** Prompt en `prompts/prompt-v1.0.md` y prueba en `jobs/linea_base_v1.py`. Falta una clave válida |
-| v2.0 | Web con el cálculo en código; DeepSeek solo explica | Los mismos 5 | **Construida en local el 21-dic-2026.** La primera evaluación encontró tres problemas |
-| v2.1 | Correcciones de esa evaluación | Los mismos 5 | **Hecha en local el 21-dic-2026** y evaluada (`docs/evaluacion/`). Falta publicarla y probar la explicación con la API |
-| v2.2 | Conexión con DeepSeek a través de Deploy | Los mismos 5 | **Código listo, 75 pruebas aprobadas con respuestas simuladas.** Falta una respuesta real: la API rechaza la clave actual (401) |
+| v1.0 | Línea base: el modelo hace los cálculos, vía API | Filtros, AHP y TOPSIS | **Ejecutada el 21-dic-2026.** Sin razonamiento falla los 6 top 3; con razonamiento acierta 4 y no termina 2 |
+| v2.0 | Web con el cálculo en código; DeepSeek solo explica | Kano, filtros, AHP, TOPSIS y sensibilidad | **Construida en local el 21-dic-2026.** La primera evaluación encontró tres problemas |
+| v2.1 | Correcciones de esa evaluación | Los mismos 5 | **Hecha en local el 21-dic-2026** y evaluada (`docs/evaluacion/`) |
+| v2.2 | Conexión con DeepSeek a través de Deploy | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026.** Mostró un error al explicar el caso sin resultados |
+| v2.3 | Corrección de ese error | Los mismos 5 | **Versión actual, probada con respuestas reales en local.** Falta publicarla |
 
 ## Qué cambia entre versiones y por qué
 
 **Sobre el orden.** La v1.0 se numera primero porque es la más simple, pero se preparó después de la v2.1, como comparación. El desarrollo no pasó por un chat externo: el código se construyó con Claude y DeepSeek es solo el motor que conversa y explica.
 
-**De v1.0 a v2.0.** El cálculo sale del modelo de lenguaje y pasa a código. Se agregan Kano, para separar lo obligatorio de lo deseable, y sensibilidad, para saber si la recomendación es firme. La línea base mostrará cuánto se equivoca el modelo si calcula solo.
+**De v1.0 a v2.0.** El cálculo sale del modelo de lenguaje y pasa a código. Se agregan Kano, para separar lo obligatorio de lo deseable, y sensibilidad, para saber si la recomendación es firme. La línea base muestra el motivo: sin razonamiento el modelo se equivoca, y con razonamiento tarda más de un minuto y a veces no termina.
 
 **De v2.0 a v2.1.** Los talleres dirigidos a un grupo entran solo si la persona los pide, se propone una combinación de cambios cuando uno solo no basta, y se aplica el corte de 60 minutos en la matriz. El detalle está en `docs/evaluacion/resultados.md`.
 
 **De v2.1 a v2.2.** La función usa el modelo DeepSeek alojado en Deploy (ex Hive) y permite cambiar proveedor y modelo con variables de entorno. El prompt maestro pierde el modo chat.
+
+**De v2.2 a v2.3.** DeepSeek juntó dos datos ambiguos y dijo que con 17 minutos se recuperaban 42 talleres, cuando se recupera 1. Se renombraron esos datos y se aclaró el prompt.
 
 ## Decisiones tomadas al construir la v2.0 con los datos reales
 
@@ -34,5 +37,6 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 
 ## Evidencia que falta reunir
 
-- [ ] v1.0: resultados de la línea base.
-- [ ] v2.2: capturas de la web publicada y resultado de la prueba de repetibilidad.
+- [x] v1.0: resultados de la línea base (`docs/evaluacion/linea_base_v1.json`).
+- [x] v2.3: prueba de repetibilidad (`docs/evaluacion/repetibilidad.json`).
+- [ ] v2.3: capturas de la web publicada.

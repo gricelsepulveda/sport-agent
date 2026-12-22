@@ -1,0 +1,406 @@
+{
+  "fecha": "2026-12-21T21:04:23-03:00",
+  "modelo": "deepseek-ai/deepseek-v4.1-flash-1214",
+  "corridas": [
+    {
+      "caso": "1_persona_mayor",
+      "razonamiento": "none",
+      "repeticion": 1,
+      "segundos": 3,
+      "uso": {
+        "prompt_tokens": 18440,
+        "completion_tokens": 114
+      },
+      "texto": "{\"factibles\": 24, \"pesos\": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333], \"top3\": [{\"id\": \"T124\", \"puntaje\": 0.6666666666666666}, {\"id\": \"T127\", \"puntaje\": 0.6666666666666666}, {\"id\": \"T140\", \"puntaje\": 0.6666666666666666}]}",
+      "factibles_modelo": 24,
+      "factibles_codigo": 65,
+      "pesos_modelo": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "pesos_codigo": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "top3_modelo": [
+        "Baile|polideportivo",
+        "Chikung|polideportivo",
+        "Gimnasia personas mayores|polideportivo"
+      ],
+      "top3_codigo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": false,
+      "aciertos_top3": 0,
+      "top3_identico": false
+    },
+    {
+      "caso": "1_persona_mayor",
+      "razonamiento": "none",
+      "repeticion": 2,
+      "segundos": 3,
+      "uso": {
+        "prompt_tokens": 18440,
+        "completion_tokens": 114
+      },
+      "texto": "{\"factibles\": 24, \"pesos\": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333], \"top3\": [{\"id\": \"T124\", \"puntaje\": 0.6666666666666666}, {\"id\": \"T127\", \"puntaje\": 0.6666666666666666}, {\"id\": \"T140\", \"puntaje\": 0.6666666666666666}]}",
+      "factibles_modelo": 24,
+      "factibles_codigo": 65,
+      "pesos_modelo": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "pesos_codigo": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "top3_modelo": [
+        "Baile|polideportivo",
+        "Chikung|polideportivo",
+        "Gimnasia personas mayores|polideportivo"
+      ],
+      "top3_codigo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": false,
+      "aciertos_top3": 0,
+      "top3_identico": false
+    },
+    {
+      "caso": "2_estudiante",
+      "razonamiento": "none",
+      "repeticion": 1,
+      "segundos": 3,
+      "uso": {
+        "prompt_tokens": 18482,
+        "completion_tokens": 33
+      },
+      "texto": "{\"factibles\": 0, \"pesos\": [0.297, 0.540, 0.163], \"top3\": []}",
+      "factibles_modelo": 0,
+      "factibles_codigo": 81,
+      "pesos_modelo": [
+        0.297,
+        0.54,
+        0.163
+      ],
+      "pesos_codigo": [
+        0.297,
+        0.5396,
+        0.1634
+      ],
+      "top3_modelo": [],
+      "top3_codigo": [
+        "HIIT|brigida-walker",
+        "Básquetbol|brigida-walker",
+        "Boxeo|brigida-walker"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": false,
+      "aciertos_top3": 0,
+      "top3_identico": false
+    },
+    {
+      "caso": "2_estudiante",
+      "razonamiento": "none",
+      "repeticion": 2,
+      "segundos": 2,
+      "uso": {
+        "prompt_tokens": 18482,
+        "completion_tokens": 90
+      },
+      "texto": "{\"factibles\": 38, \"pesos\": [0.2970, 0.5396, 0.1634], \"top3\": [{\"id\": \"T047\", \"puntaje\": 0.9021}, {\"id\": \"T030\", \"puntaje\": 0.9021}, {\"id\": \"T051\", \"puntaje\": 0.9021}]}",
+      "factibles_modelo": 38,
+      "factibles_codigo": 81,
+      "pesos_modelo": [
+        0.297,
+        0.5396,
+        0.1634
+      ],
+      "pesos_codigo": [
+        0.297,
+        0.5396,
+        0.1634
+      ],
+      "top3_modelo": [
+        "HIIT|brigida-walker",
+        "Boxeo|eduardo-frei",
+        "Boxeo|brigida-walker"
+      ],
+      "top3_codigo": [
+        "HIIT|brigida-walker",
+        "Básquetbol|brigida-walker",
+        "Boxeo|brigida-walker"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 2,
+      "top3_identico": false
+    },
+    {
+      "caso": "3_madre_padre_sabado",
+      "razonamiento": "none",
+      "repeticion": 1,
+      "segundos": 2,
+      "uso": {
+        "prompt_tokens": 18335,
+        "completion_tokens": 87
+      },
+      "texto": "{\"factibles\": 5, \"pesos\": [0.6483, 0.2297, 0.1220], \"top3\": [{\"id\": \"T005\", \"puntaje\": 0.0}, {\"id\": \"T021\", \"puntaje\": 0.0}, {\"id\": \"T050\", \"puntaje\": 0.0}]}",
+      "factibles_modelo": 5,
+      "factibles_codigo": 7,
+      "pesos_modelo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "pesos_codigo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "top3_modelo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Artes marciales|brigida-walker"
+      ],
+      "top3_codigo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 2,
+      "top3_identico": false
+    },
+    {
+      "caso": "3_madre_padre_sabado",
+      "razonamiento": "none",
+      "repeticion": 2,
+      "segundos": 2,
+      "uso": {
+        "prompt_tokens": 18335,
+        "completion_tokens": 90
+      },
+      "texto": "{\"factibles\": 5, \"pesos\": [0.6483, 0.2297, 0.1220], \"top3\": [{\"id\": \"T005\", \"puntaje\": 0.6667}, {\"id\": \"T021\", \"puntaje\": 0.6667}, {\"id\": \"T050\", \"puntaje\": 0.3333}]}",
+      "factibles_modelo": 5,
+      "factibles_codigo": 7,
+      "pesos_modelo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "pesos_codigo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "top3_modelo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Artes marciales|brigida-walker"
+      ],
+      "top3_codigo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 2,
+      "top3_identico": false
+    },
+    {
+      "caso": "1_persona_mayor",
+      "razonamiento": "high",
+      "repeticion": 1,
+      "segundos": 96,
+      "uso": {
+        "prompt_tokens": 18465,
+        "completion_tokens": 23831
+      },
+      "texto": "{\"factibles\":33,\"pesos\":[0.3333333333333333,0.3333333333333333,0.3333333333333333],\"top3\":[{\"id\":\"T072\",\"puntaje\":1.0},{\"id\":\"T303\",\"puntaje\":0.9771},{\"id\":\"T316\",\"puntaje\":0.9660}]}",
+      "factibles_modelo": 33,
+      "factibles_codigo": 65,
+      "pesos_modelo": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "pesos_codigo": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "top3_modelo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "top3_codigo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 3,
+      "top3_identico": true
+    },
+    {
+      "caso": "1_persona_mayor",
+      "razonamiento": "high",
+      "repeticion": 2,
+      "segundos": 103,
+      "uso": {
+        "prompt_tokens": 18465,
+        "completion_tokens": 24544
+      },
+      "texto": "{\"factibles\":33,\"pesos\":[0.3333333333,0.3333333333,0.3333333333],\"top3\":[{\"id\":\"T072\",\"puntaje\":1.0},{\"id\":\"T303\",\"puntaje\":0.9771},{\"id\":\"T316\",\"puntaje\":0.9660}]}",
+      "factibles_modelo": 33,
+      "factibles_codigo": 65,
+      "pesos_modelo": [
+        0.3333333333,
+        0.3333333333,
+        0.3333333333
+      ],
+      "pesos_codigo": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "top3_modelo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "top3_codigo": [
+        "Yoga|villa-frei",
+        "Gimnasia personas mayores|jjvv-ramon-cruz",
+        "Gimnasia personas mayores|jjvv-irarrazaval"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 3,
+      "top3_identico": true
+    },
+    {
+      "caso": "2_estudiante",
+      "razonamiento": "high",
+      "repeticion": 1,
+      "segundos": 218,
+      "uso": {
+        "prompt_tokens": 18507,
+        "completion_tokens": 60000
+      },
+      "texto": "",
+      "error": "TypeError"
+    },
+    {
+      "caso": "2_estudiante",
+      "razonamiento": "high",
+      "repeticion": 2,
+      "segundos": 206,
+      "uso": {
+        "prompt_tokens": 18507,
+        "completion_tokens": 60000
+      },
+      "texto": "",
+      "error": "TypeError"
+    },
+    {
+      "caso": "3_madre_padre_sabado",
+      "razonamiento": "high",
+      "repeticion": 1,
+      "segundos": 72,
+      "uso": {
+        "prompt_tokens": 18360,
+        "completion_tokens": 18026
+      },
+      "texto": "{\"factibles\":7,\"pesos\":[0.648329,0.229651,0.122020],\"top3\":[{\"id\":\"T005\",\"puntaje\":0.814186},{\"id\":\"T021\",\"puntaje\":0.814186},{\"id\":\"T172\",\"puntaje\":0.585448}]}",
+      "factibles_modelo": 7,
+      "factibles_codigo": 7,
+      "pesos_modelo": [
+        0.648329,
+        0.229651,
+        0.12202
+      ],
+      "pesos_codigo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "top3_modelo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "top3_codigo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 3,
+      "top3_identico": true
+    },
+    {
+      "caso": "3_madre_padre_sabado",
+      "razonamiento": "high",
+      "repeticion": 2,
+      "segundos": 74,
+      "uso": {
+        "prompt_tokens": 18360,
+        "completion_tokens": 17733
+      },
+      "texto": "{\"factibles\":7,\"pesos\":[0.6483,0.2297,0.1220],\"top3\":[{\"id\":\"T005\",\"puntaje\":0.8142},{\"id\":\"T021\",\"puntaje\":0.8142},{\"id\":\"T172\",\"puntaje\":0.5854}]}",
+      "factibles_modelo": 7,
+      "factibles_codigo": 7,
+      "pesos_modelo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "pesos_codigo": [
+        0.6483,
+        0.2297,
+        0.122
+      ],
+      "top3_modelo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "top3_codigo": [
+        "Chikung|club-nunoa",
+        "Yoga|club-nunoa",
+        "Zumba|polideportivo"
+      ],
+      "inventados": 0,
+      "no_cumplen_filtros": 0,
+      "primera_correcta": true,
+      "aciertos_top3": 3,
+      "top3_identico": true
+    }
+  ]
+}

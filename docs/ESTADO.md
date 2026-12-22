@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Al 21-dic-2026, agente v2.2. Todo está en local: sin publicar en Netlify ni subir a GitHub.
+Al 21-dic-2026, agente v2.3. Todo está en local: sin publicar en Netlify ni subir a GitHub.
 
 ## Hecho
 
 | Paso de SPEC | Resultado |
 |---|---|
 | 1. Talleres | 350 en la API, 20 excluidos, 330 talleres en 331 registros y 37 disciplinas |
-| 2. Recintos | 32 lugares: 12 con ubicación exacta y 20 aproximada |
+| 2. Recintos | 32 lugares: 13 con ubicación exacta y 19 aproximada |
 | 3. Celdas | 249 celdas H3 (187 en la comuna y 62 de borde) |
 | 4. Tiempos | 71.712 combinaciones, 67.686 con tiempo; r5py 1.1.7, OSM del 20-dic y GTFS V171 |
 | 5. Prompt maestro | `prompts/prompt-maestro.md` |
 | 6. Web y función | Motor, página y función para DeepSeek; 75 pruebas aprobadas |
-| 7. Evaluación | Exactitud y robustez cumplen; ver `docs/evaluacion/resultados.md` |
+| 7. Evaluación | Exactitud, robustez y repetibilidad cumplen; línea base v1.0 ejecutada; ver `docs/evaluacion/resultados.md` |
 | 8. Versiones | `docs/versiones.md`, con lo pendiente marcado |
 
 La página se probó en un navegador, en escritorio y a 375 px, con los datos reales.
@@ -20,15 +20,10 @@ La página se probó en un navegador, en escritorio y a 375 px, con los datos re
 ## Pendiente
 
 **Necesita a la autora**
-1. Poner en `.env` una clave válida de Deploy. La actual fue rechazada (401) por `api.deploy.com`, `api-cdn.deploy.com` y `api-cdn.thehive.ai`. Hay que copiar la «Secret Key», que el portal muestra solo al crearla (Service API Keys → Create API Key).
-2. Confirmar que el Departamento de la Persona Mayor está en Av. Grecia 4363 (supuesto).
-3. Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
+- Decidir si se publica en Netlify, y cuándo.
+- Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
 
-**Al tener la clave**
-- Repetibilidad y caso adversario con DeepSeek real (5 llamadas).
-- Línea base v1.0 (12 llamadas): `.venv/bin/python jobs/linea_base_v1.py`.
-
-**Resuelto:** los 4 recintos sin ubicación se ubicaron con las direcciones que entregó la autora; solo Cancha Kutral quedó aproximada, porque Pasaje 37 no trae número. La intensidad y los objetivos por disciplina, estimados, fueron aceptados el 21-dic-2026. Siguen declarados como supuesto.
+**Resuelto el 21-dic-2026:** la clave de Deploy funciona; los 4 recintos sin ubicación y la dirección del Departamento de la Persona Mayor (Av. Grecia 4369) se ubicaron con los datos que entregó la autora; la intensidad y los objetivos estimados fueron aceptados, y siguen declarados como supuesto.
 
 **Antes de publicar**
 - Probar la función en Netlify. La CLI no está instalada, así que no se verificaron el empaquetado, la redirección ni el límite de 10 solicitudes por minuto.
@@ -60,6 +55,12 @@ Prueba de repetibilidad, después de crear `.env` a partir de `.env.example`:
 cd web && node --env-file=../.env scripts/repetibilidad.ts
 ```
 
+Línea base v1.0, en que el modelo calcula (12 llamadas, unos 7 minutos):
+
+```bash
+.venv/bin/python jobs/linea_base_v1.py
+```
+
 Validación contra Python (requiere el entorno de abajo):
 
 ```bash
@@ -80,4 +81,4 @@ Las fuentes de OSM y GTFS están en `data/metadata.json`. Se guardan como `data/
 osmium extract -b -70.85,-33.65,-70.45,-33.30 data/raw/chile.osm.pbf -o data/raw/santiago.osm.pbf -s smart
 ```
 
-Después, en orden: `snapshot_talleres.py`, `recintos.py`, `celdas.py`, `matriz_r5py.py` (unos 10 minutos; los recintos nuevos se calculan solos; agrega `--rehacer` si cambian las celdas o una coordenada), `matriz_simple.py` y `validar.py`, todos en `jobs/`.
+Después, en orden: `snapshot_talleres.py`, `recintos.py`, `celdas.py`, `matriz_r5py.py` (unos 10 minutos; los recintos nuevos o movidos se calculan solos; agrega `--rehacer` si cambian las celdas), `matriz_simple.py` y `validar.py`, todos en `jobs/`.

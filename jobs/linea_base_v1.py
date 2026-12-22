@@ -1,6 +1,7 @@
 """Línea base v1.0: el modelo DeepSeek hace los 3 métodos, contrastado con el código.
 
     .venv/bin/python jobs/linea_base_v1.py      (lee la clave de .env; 12 llamadas)
+    ... --faltantes     repite solo las que la API no atendió (error HTTP)
 
 Se corrió DESPUÉS de construir la v2.x, como comparación. Compara contra los mismos tres
 métodos en código (sin Kano: ni favoritos ni objetivo). Escribe docs/evaluacion/linea_base_v1.json.
@@ -9,6 +10,7 @@ import datetime as dt
 import json
 import os
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -77,9 +79,13 @@ def correr(tarea):
 def main():
     casos = {f.stem: json.loads(f.read_text()) for f in sorted((EVAL / "perfiles").glob("[123]_*.json"))}
     tareas = [(n, c, r, k) for r in ("none", "high") for n, c in casos.items() for k in (1, 2)]
+    salida, previas = EVAL / "linea_base_v1.json", {}
+    if "--faltantes" in sys.argv:
+        clave = lambda f: (f["caso"], f["razonamiento"], f["repeticion"])
+        previas = {clave(f): f for f in json.loads(salida.read_text())["corridas"] if not f.get("error", "").startswith("HTTP")}
     with ThreadPoolExecutor(4) as ex:
-        filas = list(ex.map(correr, tareas))
-    (EVAL / "linea_base_v1.json").write_text(json.dumps(
+        filas = list(ex.map(lambda t: previas.get((t[0], t[2], t[3])) or correr(t), tareas))
+    salida.write_text(json.dumps(
         {"fecha": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "modelo": MODELO, "corridas": filas}, ensure_ascii=False, indent=2) + "\n")
     for f in filas:
         print({k: v for k, v in f.items() if k not in ("texto", "top3_codigo", "pesos_codigo")})

@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-21T19:45:27-03:00",
+  "fecha": "2026-12-21T21:00:22-03:00",
   "version_agente": "2.1",
   "snapshot": "2026-12-21T18:55:07-03:00",
   "exactitud": {
@@ -120,7 +120,7 @@
   },
   "minutos_r5py_vs_simple": {
     "pie": {
-      "pares": 6230,
+      "pares": 6228,
       "sesgo_simple_menos_r5py": 2.0,
       "error_absoluto_medio": 2.6,
       "p90_error_absoluto": 6.0,
@@ -155,7 +155,7 @@
       ],
       "celdas_con_opciones": 249,
       "celdas_top3_distinto": 68,
-      "celdas_primera_distinta": 28
+      "celdas_primera_distinta": 27
     },
     "2_estudiante": {
       "top3_r5py": [

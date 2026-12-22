@@ -1,0 +1,95 @@
+{
+  "talleres": {
+    "fecha_snapshot": "2026-12-21T18:55:07-03:00",
+    "fuente": "https://oboynogo6f.execute-api.sa-east-1.amazonaws.com/production/talleres",
+    "en_api": 350,
+    "excluidos": 20,
+    "excluidos_por_motivo": {
+      "inscripción excepcional": 2,
+      "recinto marcado como inactivo": 1,
+      "tarjeta de regalo": 1,
+      "atención de salud": 2,
+      "pase de gimnasio": 1,
+      "sala de máquinas": 6,
+      "selección deportiva": 7
+    },
+    "talleres_unicos": 330,
+    "registros": 331,
+    "disciplinas": 37,
+    "gratis": 113,
+    "dirigidos_a_un_grupo": 10,
+    "sin_cupos": 87,
+    "intensidad_api": {
+      "alta": 12,
+      "moderada": 316,
+      "baja": 3
+    },
+    "intensidad_estimada": {
+      "moderada": 154,
+      "baja": 93,
+      "alta": 84
+    }
+  },
+  "recintos": {
+    "total": 32,
+    "por_precision": {
+      "aproximada": 19,
+      "exacta": 13
+    },
+    "talleres_por_precision": {
+      "aproximada": 40,
+      "exacta": 291
+    }
+  },
+  "celdas": {
+    "resolucion": 9,
+    "total": 249,
+    "comuna": 187,
+    "borde": 62
+  },
+  "tiempos": {
+    "motor": "r5py 1.1.7",
+    "corte_min": 60,
+    "ventana_salida_min": 30,
+    "percentil": 50,
+    "velocidad_pie_kmh": 4.5,
+    "salidas": {
+      "habil_tarde": "2026-12-15T18:30",
+      "sabado": "2026-12-19T10:30",
+      "domingo": "2026-12-20T10:30"
+    },
+    "combinaciones": 71712,
+    "con_tiempo": 67686,
+    "osm": {
+      "fuente": "https://download.geofabrik.de/south-america/chile/chile-261220.osm.pbf",
+      "recorte_bbox": [
+        -70.85,
+        -33.65,
+        -70.45,
+        -33.3
+      ],
+      "sha256_16": "955464e2e201c187"
+    },
+    "gtfs": {
+      "fuente": "https://www.dtpm.cl/descargas/gtfs/GTFS_20261114_v2.zip",
+      "version": "V171.20261114",
+      "vigencia": [
+        "2026-11-14",
+        "2026-12-31"
+      ],
+      "sha256_16": "ff0cda445cc46520"
+    },
+    "supuestos": [
+      "Auto sin tráfico ni tiempo de estacionamiento",
+      "Origen: centro de la celda H3",
+      "A pie y en auto, el mismo tiempo en las tres franjas"
+    ]
+  },
+  "calles": {
+    "fuente": "OpenStreetMap, el mismo extracto de los tiempos de viaje",
+    "calles": 766,
+    "numeros": 14547,
+    "descartados": 18,
+    "extremos_estimados": 93
+  }
+}

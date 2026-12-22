@@ -1,0 +1,29 @@
+{
+ "celda": "89b2c50b663ffff",
+ "perfil": {
+  "favoritos": [],
+  "excluidos": [],
+  "franja": "domingo",
+  "tiempo_max": 5,
+  "presupuesto_max": 0,
+  "intensidad": null,
+  "objetivo": null,
+  "solo_con_cupos": true,
+  "ahp": {
+   "tiempo_precio": 2,
+   "tiempo_intensidad": 3,
+   "precio_intensidad": 2
+  },
+  "edad": 30,
+  "tarifa": "vecino",
+  "disponibilidad": [
+   {
+    "dia": "domingo",
+    "inicio": "22:00",
+    "fin": "23:00"
+   }
+  ],
+  "modo": "pie",
+  "dirigidos": []
+ }
+}

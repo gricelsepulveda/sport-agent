@@ -1,0 +1,16 @@
+caso,posicion,taller,grupo,puntaje_motor,puntaje_python
+1_persona_mayor,1,Yoga Ma-Ju 09:45 h. / JJVV Villa Frei.,Yoga|villa-frei,0.9130434782608695,0.9130434782608696
+1_persona_mayor,2,Yoga Lu-Mi 10:00 h. / JJVV Villa Alemana.,Yoga|villa-alemana,0.8565850926909583,0.8565850926909583
+1_persona_mayor,3,Gimnasia Personas Mayores Ma-Ju 11:00 h. / JJVV Ramón Cruz.,Gimnasia personas mayores|jjvv-ramon-cruz,0.8461910946736304,0.8461910946736306
+1_persona_mayor,4,Yoga Ma-Ju 10:00 h. / JJVV Contramaestre Mcalvi.,Yoga|micalvi,0.8358122564762,0.8358122564762003
+1_persona_mayor,5,Gimnasia Personas Mayores Lu-Mi 10:00 h. / JJVV Irarrázaval.,Gimnasia personas mayores|jjvv-irarrazaval,0.8349022788039282,0.8349022788039283
+2_estudiante,1,Básquetbol Ma-Ju 20:30 h. / Brígida Walker.,Básquetbol|brigida-walker,0.967416200987376,0.967416200987376
+2_estudiante,2,Boxeo Lu-Mi-Vi 21:00 h. / Brígida Walker.,Boxeo|brigida-walker,0.8804596792482455,0.8804596792482456
+2_estudiante,3,Hiit Ma-Ju 19:00 h. / Brígida Walker.,HIIT|brigida-walker,0.8369814183786802,0.8369814183786803
+2_estudiante,4,Hiit Lu-Mi-Vi 18:00 h. / Liceo 7.,HIIT|liceo-7,0.8369814183786802,0.8369814183786803
+2_estudiante,5,Taekwondo Sa 11:00 h. / Brígida Walker.,Artes marciales|brigida-walker,0.8336665728032411,0.8336665728032412
+3_madre_padre_sabado,1,Chikung Sa 09:00 h.,Chikung|club-nunoa,0.7514662255337591,0.7514662255337591
+3_madre_padre_sabado,2,Yoga Sa 10:00 h.,Yoga|club-nunoa,0.7514662255337591,0.7514662255337591
+3_madre_padre_sabado,3,Zumba Sa 11:00 h.,Zumba|polideportivo,0.5525635871279265,0.5525635871279266
+3_madre_padre_sabado,4,Boxeo Mixto Sa 11:30 h.,Boxeo|polideportivo,0.5184686509367415,0.5184686509367415
+3_madre_padre_sabado,5,Escalada Adulto Sa 09:00 h.,Escalada|polideportivo,0.49417064370947733,0.4941706437094772

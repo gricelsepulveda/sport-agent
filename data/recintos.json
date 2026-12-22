@@ -1,0 +1,322 @@
+[
+ {
+  "id": "amapolas",
+  "nombre": "Sector Amapolas",
+  "direccion": "Amapolas 4899 y alrededores",
+  "lat": -33.44036,
+  "lon": -70.57956,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: way 916518403, Colegio Amapolas como referencia"
+ },
+ {
+  "id": "brigida-walker",
+  "nombre": "Liceo Brígida Walker",
+  "direccion": "Lo Encalada 1101",
+  "lat": -33.46168,
+  "lon": -70.62368,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 591295905"
+ },
+ {
+  "id": "club-nunoa",
+  "nombre": "Club Ñuñoa (Sportlife)",
+  "direccion": "Ortúzar esquina Simón Bolívar",
+  "lat": -33.44867,
+  "lon": -70.58305,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 187025925, Av. Simón Bolívar 4509"
+ },
+ {
+  "id": "eduardo-frei",
+  "nombre": "Escuela Eduardo Frei Montalva",
+  "direccion": "Dublé Almeyda 4757",
+  "lat": -33.45918,
+  "lon": -70.58101,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 1308530966"
+ },
+ {
+  "id": "estadio-nacional",
+  "nombre": "Estadio Nacional",
+  "direccion": "Av. Grecia 2001",
+  "lat": -33.46625,
+  "lon": -70.61069,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: relación 16289078, centro del parque deportivo; el acceso puede variar"
+ },
+ {
+  "id": "estadio-nacional-tenis",
+  "nombre": "Estadio Nacional, canchas de tenis",
+  "direccion": "Puerta 1, Av. Marathon",
+  "lat": -33.46355,
+  "lon": -70.61243,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: way 1204042655, centro de tenis"
+ },
+ {
+  "id": "eusebio-lillo",
+  "nombre": "JJVV Eusebio Lillo",
+  "direccion": "Barrio Eusebio Lillo",
+  "lat": -33.45582,
+  "lon": -70.61145,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11779179036, centro del barrio"
+ },
+ {
+  "id": "exequiel-gonzalez",
+  "nombre": "Villa Exequiel González Cortés",
+  "direccion": "Villa Exequiel González Cortés",
+  "lat": -33.46959,
+  "lon": -70.61892,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 12154611129, centro de la villa"
+ },
+ {
+  "id": "gorostiaga",
+  "nombre": "JJVV Gorostiaga",
+  "direccion": "Parque Gorostiaga",
+  "lat": -33.44899,
+  "lon": -70.58298,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: way 187025924, parque como referencia"
+ },
+ {
+  "id": "jjvv-irarrazaval",
+  "nombre": "JJVV N.º 8 Irarrázaval",
+  "direccion": "Av. Ricardo Lyon 2856 A",
+  "lat": -33.44726,
+  "lon": -70.60247,
+  "fuente_coordenada": "Nominatim",
+  "verificado": true,
+  "nota": "exacta: dirección informada por la autora, ubicada con Nominatim"
+ },
+ {
+  "id": "jjvv-los-jardines",
+  "nombre": "JJVV Los Jardines",
+  "direccion": "Villa Los Jardines",
+  "lat": -33.47187,
+  "lon": -70.58427,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 4438191184, centro de la villa"
+ },
+ {
+  "id": "jjvv-ramon-cruz",
+  "nombre": "JJVV Ramón Cruz",
+  "direccion": "Sector Ramón Cruz",
+  "lat": -33.45611,
+  "lon": -70.58089,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: way 24400652, parque como referencia"
+ },
+ {
+  "id": "kutral",
+  "nombre": "Cancha Kutral",
+  "direccion": "Pasaje 37",
+  "lat": -33.4704,
+  "lon": -70.57919,
+  "fuente_coordenada": "Nominatim",
+  "verificado": false,
+  "nota": "aproximada: calle informada por la autora, sin número; Nominatim. Hay una cancha sin nombre a unos 80 m (way 638887837)"
+ },
+ {
+  "id": "liceo-7",
+  "nombre": "Liceo 7 (José Toribio Medina)",
+  "direccion": "Carmen Covarrubias 39",
+  "lat": -33.45428,
+  "lon": -70.61161,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 312642663, coincide la dirección publicada"
+ },
+ {
+  "id": "los-alerces",
+  "nombre": "JJVV Los Alerces",
+  "direccion": "Villa Los Alerces",
+  "lat": -33.47183,
+  "lon": -70.59412,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11781895944, centro de la villa"
+ },
+ {
+  "id": "los-jardines",
+  "nombre": "Cancha Los Jardines",
+  "direccion": "Villa Los Jardines",
+  "lat": -33.47315,
+  "lon": -70.58463,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 406319480, Estadio Los Jardines"
+ },
+ {
+  "id": "micalvi",
+  "nombre": "JJVV Contramaestre Micalvi",
+  "direccion": "Contramaestre Micalvi 536",
+  "lat": -33.45985,
+  "lon": -70.57924,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: node 4244275791, Junta Vecinal 22"
+ },
+ {
+  "id": "ohiggins",
+  "nombre": "JJVV Bernardo O'Higgins",
+  "direccion": "Barrio Bernardo O'Higgins",
+  "lat": -33.47297,
+  "lon": -70.61648,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11800026152, centro del barrio"
+ },
+ {
+  "id": "parque-ramon-cruz",
+  "nombre": "Parque Ramón Cruz",
+  "direccion": "Parque Alcalde Ramón Cruz",
+  "lat": -33.45611,
+  "lon": -70.58089,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 24400652"
+ },
+ {
+  "id": "persona-mayor",
+  "nombre": "Departamento de la Persona Mayor",
+  "direccion": "Av. Grecia 4369",
+  "lat": -33.46636,
+  "lon": -70.58812,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: dirección confirmada por la autora; node 11186685241"
+ },
+ {
+  "id": "plaza-nunoa-sur",
+  "nombre": "Plaza Ñuñoa Sur",
+  "direccion": "Plaza Ñuñoa, lado sur de Av. Irarrázaval",
+  "lat": -33.45606,
+  "lon": -70.59392,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 23591946; sector informado por la autora, tiene pista de patinaje"
+ },
+ {
+  "id": "plaza-zanartu",
+  "nombre": "Plaza Zañartu",
+  "direccion": "Plaza Zañartu",
+  "lat": -33.47261,
+  "lon": -70.60558,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 24742595"
+ },
+ {
+  "id": "polideportivo",
+  "nombre": "Polideportivo de Ñuñoa",
+  "direccion": "Juan Moya Morales 1370",
+  "lat": -33.46667,
+  "lon": -70.58831,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": true,
+  "nota": "exacta: way 157587145"
+ },
+ {
+  "id": "puquios",
+  "nombre": "Cancha Puquios",
+  "direccion": "Calle Puquíos",
+  "lat": -33.47145,
+  "lon": -70.58898,
+  "fuente_coordenada": "Nominatim",
+  "verificado": false,
+  "nota": "aproximada: Nominatim, calle Puquíos"
+ },
+ {
+  "id": "rebeca-matte",
+  "nombre": "JJVV Rebeca Matte",
+  "direccion": "Villa Rebeca Matte",
+  "lat": -33.46915,
+  "lon": -70.61547,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11197017879, centro de la villa"
+ },
+ {
+  "id": "rosita-renard",
+  "nombre": "JJVV Rosita Renard",
+  "direccion": "Población Rosita Renard",
+  "lat": -33.46958,
+  "lon": -70.6039,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11800026150, centro de la población"
+ },
+ {
+  "id": "salvador-cruz-gana",
+  "nombre": "Villa Salvador Cruz Gana",
+  "direccion": "Villa Salvador Cruz Gana",
+  "lat": -33.46718,
+  "lon": -70.61829,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 12154611128, centro de la villa"
+ },
+ {
+  "id": "san-eugenio",
+  "nombre": "JJVV San Eugenio",
+  "direccion": "Barrio Parque San Eugenio",
+  "lat": -33.46684,
+  "lon": -70.62356,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 14145460797, centro del barrio"
+ },
+ {
+  "id": "suarez-mujica",
+  "nombre": "JJVV Suárez Mujica",
+  "direccion": "Barrio Suárez Mujica",
+  "lat": -33.45741,
+  "lon": -70.61418,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 11779179035, centro del barrio"
+ },
+ {
+  "id": "villa-alemana",
+  "nombre": "JJVV Villa Alemana",
+  "direccion": "Los Tres Antonios 868, interior",
+  "lat": -33.46261,
+  "lon": -70.60371,
+  "fuente_coordenada": "Nominatim",
+  "verificado": true,
+  "nota": "exacta: dirección informada por la autora, ubicada con Nominatim"
+ },
+ {
+  "id": "villa-frei",
+  "nombre": "JJVV Villa Frei",
+  "direccion": "Villa Frei",
+  "lat": -33.45673,
+  "lon": -70.5829,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 2961650579; OSM ubica otra sede (JJVV 23) unos 950 m al sur"
+ },
+ {
+  "id": "villa-olimpica",
+  "nombre": "Villa Olímpica",
+  "direccion": "Villa Olímpica",
+  "lat": -33.4635,
+  "lon": -70.6197,
+  "fuente_coordenada": "OpenStreetMap",
+  "verificado": false,
+  "nota": "aproximada: node 1690644226, centro de la villa"
+ }
+]

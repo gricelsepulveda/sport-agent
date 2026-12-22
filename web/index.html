@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Encuentra el taller deportivo de Ñuñoa que mejor calza contigo: tiempo de viaje, precio, horario e intensidad." />
+    <meta name="theme-color" content="#0d4a3e" />
+    <title>Muévete Ñuñoa</title>
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/estilos.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#formulario">Ir al formulario</a>
+
+    <header class="portada">
+      <div class="ancho">
+        <p class="marca">Muévete Ñuñoa</p>
+        <h1>¿A qué taller deportivo vas?</h1>
+        <p id="bajada">Cuéntanos de ti y ordenamos los talleres de la Corporación de Deportes según lo que te conviene.</p>
+      </div>
+    </header>
+
+    <main class="ancho">
+      <noscript><p class="aviso">Esta página necesita JavaScript para calcular tu ranking.</p></noscript>
+      <p id="error-datos" class="aviso" role="alert" hidden></p>
+
+      <form id="formulario" novalidate>
+        <div id="errores" class="aviso" tabindex="-1" hidden></div>
+
+        <section class="bloque" aria-labelledby="t-donde">
+          <h2 id="t-donde">Desde dónde sales</h2>
+          <div class="campos">
+            <div class="campo ancho-total" id="campo-celda">
+              <label for="direccion">Tu dirección en Ñuñoa</label>
+              <div class="fila">
+                <input id="direccion" type="text" autocomplete="street-address" maxlength="120" placeholder="Calle y número" aria-describedby="ayuda-direccion estado-ubicacion" />
+                <button type="button" id="buscar" class="secundario">Buscar</button>
+              </div>
+              <button type="button" id="ubicarme" class="secundario">Usar mi ubicación</button>
+              <p id="estado-ubicacion" class="estado" role="status"></p>
+              <p id="ayuda-direccion" class="ayuda">
+                La dirección se busca en esta misma página y, si no aparece, en Nominatim, de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. No se guarda. Solo usamos tu zona aproximada, de unos 350 m de ancho.
+              </p>
+            </div>
+            <fieldset class="campo ancho-total" id="campo-modo">
+              <legend>Cómo te mueves</legend>
+              <div class="opciones">
+                <label><input type="radio" name="modo" value="pie" /> A pie</label>
+                <label><input type="radio" name="modo" value="tp" /> Transporte público</label>
+                <label><input type="radio" name="modo" value="auto" /> Auto</label>
+              </div>
+            </fieldset>
+            <div class="campo">
+              <label for="tiempo_max">Viaje máximo (minutos)</label>
+              <input id="tiempo_max" type="number" inputmode="numeric" min="1" max="60" value="30" />
+            </div>
+            <div class="campo">
+              <label for="franja">Cuándo viajarías</label>
+              <select id="franja">
+                <option value="habil_tarde">Día hábil en la tarde</option>
+                <option value="sabado">Sábado en la mañana</option>
+                <option value="domingo">Domingo en la mañana</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque" aria-labelledby="t-ti">
+          <h2 id="t-ti">Sobre ti</h2>
+          <div class="campos">
+            <div class="campo">
+              <label for="edad">Edad</label>
+              <input id="edad" type="number" inputmode="numeric" min="0" max="120" />
+            </div>
+            <div class="campo">
+              <label for="tarifa">Tarifa que pagas</label>
+              <select id="tarifa">
+                <option value="">Elige una</option>
+                <option value="vecino">Con Tarjeta Vecino</option>
+                <option value="mayor60">60 años o más</option>
+                <option value="particular">Particular</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="presupuesto">Presupuesto mensual en pesos (opcional)</label>
+              <input id="presupuesto" type="number" inputmode="numeric" min="0" step="1000" placeholder="Sin límite" />
+            </div>
+            <div class="campo casilla">
+              <label><input id="solo_con_cupos" type="checkbox" checked /> Solo talleres con cupos</label>
+            </div>
+            <fieldset class="campo ancho-total grupos-dirigidos">
+              <legend>Incluir también talleres dirigidos a (opcional)</legend>
+              <div id="dirigidos" class="fila">
+                <label><input type="checkbox" value="mujeres" /> Mujeres</label>
+                <label><input type="checkbox" value="hombres" /> Hombres</label>
+                <label><input type="checkbox" value="embarazo" /> Embarazo</label>
+                <label><input type="checkbox" value="inclusivo" /> Natación inclusiva</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="bloque" aria-labelledby="t-cuando">
+          <h2 id="t-cuando">Cuándo puedes</h2>
+          <div class="campos">
+            <div class="campo ancho-total" id="campo-disponibilidad">
+              <div class="fila" role="group" aria-label="Horarios rápidos">
+                <button type="button" class="secundario" data-rapido="tardes">Tardes de semana</button>
+                <button type="button" class="secundario" data-rapido="mananas">Mañanas de semana</button>
+                <button type="button" class="secundario" data-rapido="finde">Fin de semana</button>
+              </div>
+              <div id="dias"></div>
+              <p class="ayuda">Un taller aparece solo si todas sus clases caben en tus horarios.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque" aria-labelledby="t-gustos">
+          <h2 id="t-gustos">Qué te gusta</h2>
+          <div class="campos">
+            <details class="campo ancho-total desplegable">
+              <summary>Deportes favoritos <span id="cuenta-favoritos" class="cuenta"></span></summary>
+              <div id="favoritos" class="opciones" role="group" aria-label="Deportes favoritos"></div>
+            </details>
+            <details class="campo ancho-total desplegable">
+              <summary>Deportes que no harías <span id="cuenta-excluidos" class="cuenta"></span></summary>
+              <div id="excluidos" class="opciones" role="group" aria-label="Deportes que no harías"></div>
+            </details>
+            <div class="campo">
+              <label for="intensidad">Intensidad preferida</label>
+              <select id="intensidad" aria-describedby="ayuda-supuestos">
+                <option value="">Me da lo mismo</option>
+                <option value="baja">Baja</option>
+                <option value="moderada">Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="objetivo">Objetivo principal</label>
+              <select id="objetivo" aria-describedby="ayuda-supuestos">
+                <option value="">Ninguno en particular</option>
+                <option value="salud">Salud</option>
+                <option value="socializar">Socializar</option>
+                <option value="competir">Competir</option>
+                <option value="relajarse">Relajarme</option>
+              </select>
+            </div>
+            <p id="ayuda-supuestos" class="ayuda ancho-total"><span class="etiqueta">Supuesto</span> La intensidad y los objetivos de cada taller se estiman según su disciplina.</p>
+          </div>
+        </section>
+
+        <section class="bloque" aria-labelledby="t-pesos">
+          <h2 id="t-pesos">Qué pesa más</h2>
+          <div class="campos">
+            <div class="campo ancho-total" id="campo-ahp" tabindex="-1">
+              <div id="comparaciones"></div>
+              <div id="barra-pesos" class="barra-pesos" aria-hidden="true"></div>
+              <ul id="leyenda-pesos" class="leyenda-pesos" aria-label="Peso de cada criterio"></ul>
+              <p id="consistencia" class="estado" role="status"></p>
+              <button type="button" id="reiniciar-ahp" class="secundario">Volver a los valores sugeridos</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="enviar">
+          <button type="submit" id="calcular" class="principal" disabled>Ver mis talleres</button>
+        </div>
+      </form>
+
+      <p id="anuncio" class="solo-lectores" role="status"></p>
+      <section id="resultados" hidden></section>
+    </main>
+
+    <footer class="pie">
+      <div class="ancho">
+        <p>Trabajo académico, sin relación oficial con la Corporación de Deportes de Ñuñoa. <span id="fecha-datos"></span></p>
+        <p>Mapa y tiempos de viaje: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

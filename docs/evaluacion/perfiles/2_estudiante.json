@@ -1,0 +1,62 @@
+{
+ "celda": "89b2c554dcfffff",
+ "perfil": {
+  "favoritos": [
+   "Fútbol",
+   "Básquetbol"
+  ],
+  "excluidos": [],
+  "franja": "habil_tarde",
+  "tiempo_max": 40,
+  "presupuesto_max": 25000,
+  "intensidad": "alta",
+  "objetivo": "competir",
+  "solo_con_cupos": true,
+  "ahp": {
+   "tiempo_precio": 0.5,
+   "tiempo_intensidad": 2,
+   "precio_intensidad": 3
+  },
+  "edad": 21,
+  "tarifa": "vecino",
+  "disponibilidad": [
+   {
+    "dia": "lunes",
+    "inicio": "17:00",
+    "fin": "23:00"
+   },
+   {
+    "dia": "martes",
+    "inicio": "17:00",
+    "fin": "23:00"
+   },
+   {
+    "dia": "miércoles",
+    "inicio": "17:00",
+    "fin": "23:00"
+   },
+   {
+    "dia": "jueves",
+    "inicio": "17:00",
+    "fin": "23:00"
+   },
+   {
+    "dia": "viernes",
+    "inicio": "17:00",
+    "fin": "23:00"
+   },
+   {
+    "dia": "sábado",
+    "inicio": "09:00",
+    "fin": "20:00"
+   },
+   {
+    "dia": "domingo",
+    "inicio": "09:00",
+    "fin": "20:00"
+   }
+  ],
+  "modo": "tp",
+  "dirigidos": []
+ }
+}

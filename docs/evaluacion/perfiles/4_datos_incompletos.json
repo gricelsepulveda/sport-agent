@@ -1,0 +1,49 @@
+{
+ "celda": "89b2c50b663ffff",
+ "perfil": {
+  "favoritos": [],
+  "excluidos": [],
+  "franja": "habil_tarde",
+  "tiempo_max": 30,
+  "presupuesto_max": null,
+  "intensidad": null,
+  "objetivo": null,
+  "solo_con_cupos": true,
+  "ahp": {
+   "tiempo_precio": 2,
+   "tiempo_intensidad": 3,
+   "precio_intensidad": 2
+  },
+  "tarifa": "vecino",
+  "disponibilidad": [
+   {
+    "dia": "lunes",
+    "inicio": "18:00",
+    "fin": "22:00"
+   },
+   {
+    "dia": "martes",
+    "inicio": "18:00",
+    "fin": "22:00"
+   },
+   {
+    "dia": "miércoles",
+    "inicio": "18:00",
+    "fin": "22:00"
+   },
+   {
+    "dia": "jueves",
+    "inicio": "18:00",
+    "fin": "22:00"
+   },
+   {
+    "dia": "viernes",
+    "inicio": "18:00",
+    "fin": "22:00"
+   }
+  ],
+  "edad": null,
+  "modo": null,
+  "dirigidos": []
+ }
+}

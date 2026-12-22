@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Al 21-dic-2026, agente v2.6. Publicado en <https://muevete-nunoa.netlify.app>, con acceso público. Nada se ha subido a GitHub.
+Al 21-dic-2026, agente v2.7. Publicado en <https://muevete-nunoa.netlify.app>, con acceso público. Nada se ha subido a GitHub.
 
 ## Hecho
 
@@ -11,7 +11,7 @@ Al 21-dic-2026, agente v2.6. Publicado en <https://muevete-nunoa.netlify.app>, c
 | 3. Celdas | 249 celdas H3 (187 en la comuna y 62 de borde) |
 | 4. Tiempos | 71.712 combinaciones, 67.686 con tiempo; r5py 1.1.7, OSM del 20-dic y GTFS V171 |
 | 5. Prompt maestro | `prompts/prompt-maestro.md` |
-| 6. Web y función | Motor, página y función para DeepSeek; 87 pruebas aprobadas |
+| 6. Web y función | Motor, página y función para DeepSeek; 88 pruebas aprobadas |
 | 7. Evaluación | Exactitud, robustez y repetibilidad cumplen; línea base v1.0 ejecutada; ver `docs/evaluacion/resultados.md` |
 | 8. Versiones | `docs/versiones.md`, con lo pendiente marcado |
 

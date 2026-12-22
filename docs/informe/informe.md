@@ -2,7 +2,7 @@
 
 **Entrega 1 · Diseño y validación de agentes · Magíster en Ingeniería Industrial**
 
-Agente v2.6 · datos al 21 de diciembre de 2026
+Agente v2.7 · datos al 21 de diciembre de 2026
 
 ## Resumen
 
@@ -237,7 +237,7 @@ Los errores más importantes aparecieron al usar el agente y leer sus respuestas
 - **Casos no del todo independientes.** Dos correcciones nacieron de los mismos casos con que volví a probar.
 - **Supuestos propios.** La intensidad y los objetivos los estimé por disciplina, y las bonificaciones 0,10 y 0,05 las fijé yo.
 - **Ubicaciones.** 19 de los 32 recintos tienen ubicación aproximada.
-- **Direcciones.** Si falta un número, se estima con los vecinos. Al ocultar números conocidos, el 89% quedó en la misma zona.
+- **Direcciones.** El mapa no trae todos los números. Los que faltan se estiman con los vecinos o prolongando la calle. Al ocultar números conocidos, el 89% quedó en la misma zona.
 - **Tiempos.** En auto no consideran tráfico ni estacionamiento, y las franjas no usan la hora exacta de cada taller.
 - **Vigencia.** Los datos son una copia del 21-dic-2026; cupos y precios pueden cambiar.
 
@@ -265,6 +265,7 @@ El agente cumple su propósito dentro de lo evaluado: reduce 331 registros a un 
 | v2.4 | Límites de uso por persona y por día | Proteger el saldo al publicar |
 | v2.5 | El prompt indica de qué depende el orden | Error de atribuirlo al horario |
 | v2.6 | Búsqueda de direcciones con índice propio | Una dirección quedaba en el barrio equivocado |
+| v2.7 | Numeración prolongada por el trazado de la calle | Una dirección real no estaba en el mapa y quedaba a unos 300 números |
 
 Todas son del 21 de diciembre de 2026.
 

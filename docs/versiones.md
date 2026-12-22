@@ -11,7 +11,8 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 | v2.3 | Corrección de ese error | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026** |
 | v2.4 | Límites de uso para poder publicar | Los mismos 5 | **Probada en el entorno local de Netlify el 21-dic-2026** |
 | v2.5 | El prompt aclara de qué depende el orden | Los mismos 5 | **Publicada el 21-dic-2026** |
-| v2.6 | Búsqueda de direcciones corregida | Los mismos 5 | **Versión actual, publicada el 21-dic-2026** en <https://muevete-nunoa.netlify.app> |
+| v2.6 | Búsqueda de direcciones corregida | Los mismos 5 | **Publicada el 21-dic-2026** |
+| v2.7 | Numeración prolongada por el trazado de la calle | Los mismos 5 | **Versión actual, publicada el 21-dic-2026** en <https://muevete-nunoa.netlify.app> |
 
 ## Qué cambia entre versiones y por qué
 
@@ -30,6 +31,8 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 **De v2.4 a v2.5.** Al tomar capturas, DeepSeek explicó el orden por el horario, que es un filtro. El prompt ahora enumera lo que define el orden y prohíbe suponer qué opción subiría con otros pesos.
 
 **De v2.5 a v2.6.** Al probar la página publicada, «Zanartu 980» se ubicó en el barrio Plaza Zañartu, a más de 1 km, porque Nominatim no tiene ese número y se tomaba su primer resultado. Eso cambiaba los tiempos de viaje. Además, el aviso pedía un número que ya estaba escrito y mostraba un código interno. Ahora se busca primero en un índice propio (`data/calles.json`, 766 calles y 14.547 números de OpenStreetMap), sin importar tildes ni eñes. Los números que faltan se estiman con los vecinos y se avisa. Al ocultar cada número conocido y volver a estimarlo, el 89% quedó en la misma zona y el 0,02% a más de 700 m.
+
+**De v2.6 a v2.7.** Zañartu 980 existe, pero en OpenStreetMap la numeración de esa calle parte en el 1287, aunque el trazado sigue hasta Vicuña Mackenna. La v2.6 usaba el 1287. Ahora, donde el mapa trae la calle pero no sus números, se prolonga la numeración por el trazado (93 extremos de calle). Al ocultar números conocidos de los extremos y volver a estimarlos (2.485 casos), el error mediano bajó de 161 a 37 metros, y 9 de cada 10 quedaron a menos de 93 metros. No se sumó otro buscador externo: habría que enviarle la dirección de la persona.
 
 ## Decisiones tomadas al construir la v2.0 con los datos reales
 

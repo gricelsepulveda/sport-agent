@@ -46,7 +46,7 @@ describe('llamada al modelo', () => {
     const r = await post(solicitud('¿Por qué Yoga?'));
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
-      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.6',
+      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.7',
     });
     const [url, opciones] = fetchFalso.mock.calls[0]!;
     expect(url).toBe('https://api.deploy.com/api/v1/chat/completions');

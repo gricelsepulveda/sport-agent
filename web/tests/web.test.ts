@@ -40,6 +40,8 @@ describe('ubicación', () => {
     const u = await ubicarPorDireccion('Zanartu 980', celdas.celdas, conCalles);
     expect(falso).not.toHaveBeenCalled();
     expect(u).toEqual(await ubicarPorDireccion('Avenida Zañartu 980', celdas.celdas, conCalles));
+    // Entre Vicuña Mackenna y el 1287, a la altura del 980 de las calles paralelas.
+    expect(u.celda).toBe(aCelda(-33.4733, -70.6222));
     expect(u.celda).not.toBe(aCelda(-33.4725, -70.6043));
     expect(u.detalle).toContain('Avenida Zañartu');
     expect(u.detalle).not.toMatch(/agrega el número|H3|89b2/);
@@ -51,8 +53,16 @@ describe('ubicación', () => {
     const dos: Calles = { 'Calle Uno': [[100, -33.45, -70.6], [200, -33.45, -70.598]] };
     const u = buscarEnCalles('calle uno 150', dos)!;
     expect(u.celda).toBe(aCelda(-33.45, -70.599));
-    expect(u.detalle).toContain('entre el 100 y el 200');
+    expect(u.detalle).toContain('según la numeración');
     expect(buscarEnCalles('calle uno 2000', dos)).toBeNull();
+  });
+
+  it('prolonga la numeración hasta el extremo de la calle, sin darlo por exacto', () => {
+    const c: Calles = { 'Calle Uno': [[100, -33.45, -70.6, 1], [200, -33.45, -70.599], [300, -33.45, -70.598]] };
+    expect(buscarEnCalles('Calle Uno 150', c)!.celda).toBe(aCelda(-33.45, -70.5995));
+    expect(buscarEnCalles('Calle Uno 100', c)!.detalle).toContain('El mapa no trae el número 100');
+    expect(buscarEnCalles('Calle Uno 90', c)!.detalle).toContain('Calle Uno 200');
+    expect(buscarEnCalles('Calle Uno 300', c)!.detalle).toBe('Encontramos: Calle Uno 300.');
   });
 
   it('si la calle no está en el índice, consulta Nominatim una vez y prefiere la calle al barrio', async () => {

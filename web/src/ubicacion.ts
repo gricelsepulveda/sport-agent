@@ -49,8 +49,10 @@ export function urlNominatim(direccion: string, celdas: Celda[]): string {
   return url.href;
 }
 
-/** Calle → [número, lat, lon], ordenado por número. */
-export type Calles = Record<string, [number, number, number][]>;
+/** [número, lat, lon]; un 1 al final marca el extremo de la calle, con número estimado. */
+type Fila = [number, number, number, 1?];
+/** Calle → filas ordenadas por número. */
+export type Calles = Record<string, Fila[]>;
 
 const TIPOS: Record<string, string> = {
   avenida: 'avenida', av: 'avenida', avda: 'avenida', ave: 'avenida', calle: 'calle',
@@ -74,8 +76,7 @@ export function partirDireccion(texto: string): { calle: string; numero: number 
   return m ? { calle: m[1]!.trim(), numero: Number(m[2]) } : { calle: limpio, numero: null };
 }
 
-const metros = (a: readonly number[], b: readonly number[]) =>
-  Math.hypot((a[1]! - b[1]!) * 111_000, (a[2]! - b[2]!) * 92_600);
+const metros = (a: Fila, b: Fila) => Math.hypot((a[1] - b[1]) * 111_000, (a[2] - b[2]) * 92_600);
 
 /** Máxima diferencia de numeración para usar el número conocido más cercano (unos 400 m). */
 const MAX_DIFERENCIA = 400;
@@ -90,31 +91,34 @@ export function buscarEnCalles(texto: string, calles: Calles): Ubicacion | null 
   const mismoTipo = iguales.filter((c) => tipo && normalizarCalle(c).tipo === tipo);
   if (mismoTipo.length) iguales = mismoTipo;
 
-  let mejor: { nombre: string; fila: [number, number, number]; diferencia: number } | null = null;
+  let mejor: { nombre: string; fila: Fila; diferencia: number } | null = null;
   for (const nombre of iguales) {
-    for (const fila of calles[nombre]!) {
+    const filas = calles[nombre]!;
+    const cubre = filas.length > 1 && filas[0]![0] <= numero && numero <= filas.at(-1)![0];
+    for (const fila of filas) {
+      if (fila[3] && !cubre) continue;
       const diferencia = Math.abs(fila[0] - numero);
       if (!mejor || diferencia < mejor.diferencia) mejor = { nombre, fila, diferencia };
     }
   }
   if (!mejor || mejor.diferencia > MAX_DIFERENCIA) return null;
   const { nombre, fila } = mejor;
-  if (mejor.diferencia === 0) {
+  if (mejor.diferencia === 0 && !fila[3]) {
     return { celda: aCelda(fila[1], fila[2]), detalle: `Encontramos: ${nombre} ${numero}.` };
   }
   const filas = calles[nombre]!;
-  const antes = filas.findLast((f) => f[0] < numero);
-  const despues = filas.find((f) => f[0] > numero);
+  const antes = filas.findLast((f) => f[0] <= numero);
+  const despues = filas.find((f) => f[0] > numero) ?? filas.findLast((f) => f[0] >= numero);
   if (antes && despues && metros(antes, despues) <= 500) {
-    const t = (numero - antes[0]) / (despues[0] - antes[0]);
+    const t = (numero - antes[0]) / (despues[0] - antes[0] || 1);
     return {
       celda: aCelda(antes[1] + t * (despues[1] - antes[1]), antes[2] + t * (despues[2] - antes[2])),
-      detalle: `No tenemos el número ${numero} exacto. Lo estimamos en ${nombre}, entre el ${antes[0]} y el ${despues[0]}.`,
+      detalle: `El mapa no trae el número ${numero}. Lo ubicamos en ${nombre} según la numeración de la calle, así que puede variar algunos metros.`,
     };
   }
   return {
     celda: aCelda(fila[1], fila[2]),
-    detalle: `No tenemos el número ${numero}. Usamos el más cercano que conocemos: ${nombre} ${fila[0]}. `
+    detalle: `El mapa no trae el número ${numero}. Usamos el más cercano que conocemos: ${nombre} ${fila[0]}. `
       + 'Para más precisión, usa tu ubicación.',
   };
 }

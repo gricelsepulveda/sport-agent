@@ -89,6 +89,7 @@
     "fuente": "OpenStreetMap, el mismo extracto de los tiempos de viaje",
     "calles": 766,
     "numeros": 14547,
-    "descartados": 18
+    "descartados": 18,
+    "extremos_estimados": 93
   }
 }

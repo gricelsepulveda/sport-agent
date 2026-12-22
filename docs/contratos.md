@@ -29,7 +29,7 @@ Un taller con grupos de horario alternativos se separa en un registro por grupo 
 `{ resolucion: 9, celdas: [{id, lat, lon, borde: bool}] }`
 
 ### `calles.json`
-`{ "Avenida Grecia": [[número, lat, lon], …] }`, ordenado por número y solo dentro de las celdas. Sirve para ubicar direcciones antes de recurrir a Nominatim.
+`{ "Avenida Grecia": [[número, lat, lon], …] }`, ordenado por número y solo dentro de las celdas. Un `1` como cuarto valor marca el extremo de la calle, con número estimado. Sirve para ubicar direcciones antes de recurrir a Nominatim.
 
 ### `tiempos.json` y `tiempos_simple.json`
 ```

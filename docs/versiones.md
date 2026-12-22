@@ -8,7 +8,9 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 | v2.0 | Web con el cálculo en código; DeepSeek solo explica | Kano, filtros, AHP, TOPSIS y sensibilidad | **Construida en local el 21-dic-2026.** La primera evaluación encontró tres problemas |
 | v2.1 | Correcciones de esa evaluación | Los mismos 5 | **Hecha en local el 21-dic-2026** y evaluada (`docs/evaluacion/`) |
 | v2.2 | Conexión con DeepSeek a través de Deploy | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026.** Mostró un error al explicar el caso sin resultados |
-| v2.3 | Corrección de ese error | Los mismos 5 | **Versión actual, probada con respuestas reales en local.** Falta publicarla |
+| v2.3 | Corrección de ese error | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026** |
+| v2.4 | Límites de uso para poder publicar | Los mismos 5 | **Probada en el entorno local de Netlify el 21-dic-2026** |
+| v2.5 | El prompt aclara de qué depende el orden | Los mismos 5 | **Versión actual, probada con respuestas reales en local.** Falta publicarla |
 
 ## Qué cambia entre versiones y por qué
 
@@ -21,6 +23,10 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 **De v2.1 a v2.2.** La función usa el modelo DeepSeek alojado en Deploy (ex Hive) y permite cambiar proveedor y modelo con variables de entorno. El prompt maestro pierde el modo chat.
 
 **De v2.2 a v2.3.** DeepSeek juntó dos datos ambiguos y dijo que con 17 minutos se recuperaban 42 talleres, cuando se recupera 1. Se renombraron esos datos y se aclaró el prompt.
+
+**De v2.3 a v2.4.** La función acepta 6 consultas por minuto por persona y 100 al día en total. Al llegar al tope, el ranking sigue disponible.
+
+**De v2.4 a v2.5.** Al tomar capturas, DeepSeek explicó el orden por el horario, que es un filtro. El prompt ahora enumera lo que define el orden y prohíbe suponer qué opción subiría con otros pesos.
 
 ## Decisiones tomadas al construir la v2.0 con los datos reales
 
@@ -38,5 +44,6 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 ## Evidencia que falta reunir
 
 - [x] v1.0: resultados de la línea base (`docs/evaluacion/linea_base_v1.json`).
-- [x] v2.3: prueba de repetibilidad (`docs/evaluacion/repetibilidad.json`).
-- [ ] v2.3: capturas de la web publicada.
+- [x] v2.5: prueba de repetibilidad (`docs/evaluacion/repetibilidad.json`).
+- [x] v2.5: capturas en local (`docs/informe/img`).
+- [ ] v2.5: web publicada y verificada.

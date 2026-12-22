@@ -27,3 +27,5 @@ La referencia de exactitud verifica el cálculo, no si la recomendación le gust
 Los casos no se usaron para ajustar el prompt ni los pesos.
 
 **Ajuste posterior a la primera corrida de repetibilidad (21-dic-2026).** El umbral no cambia. El verificador automático marcaba dos falsos errores: nombrar Golf para rechazarlo y citar el taller de ejemplo del caso 5. En cambio, no detectó un error real del caso 5, que se encontró leyendo la respuesta. Por eso el caso 5 pasa a repetirse 3 veces y las respuestas también se leen a mano. La primera corrida se conserva en `repetibilidad-corrida-1.json`.
+
+**Segundo ajuste (21-dic-2026).** Al tomar capturas se vio que DeepSeek daba el horario como razón del orden, cuando es un filtro. Se corrigió el prompt (v2.5) y se agregó una pregunta repetida 3 veces, «¿Por qué la primera y no la segunda?», que se revisa a mano. La corrida anterior queda en `repetibilidad-corrida-2.json`. En `repetibilidad-corrida-3.json` ese error ya no aparece, pero dos respuestas especulaban sobre qué opción subiría al cambiar los pesos. Se agregó una regla y se hizo la corrida final, `repetibilidad.json`.

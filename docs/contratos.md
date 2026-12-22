@@ -83,3 +83,5 @@ Orden: puntaje desc. (redondeado a 9 decimales), minutos asc., precio asc., id a
 
 ## 4. Función `POST /api/agente`
 Entrada: `{ celda, perfil, resultados, pregunta?: string (≤500) }`. El perfil no lleva dirección ni coordenadas; la función usa lista blanca de campos y rechaza el resto. Salida: `{ texto, modelo, version_agente }`. Proveedor: modelo DeepSeek alojado en Deploy (ex Hive), `POST {LLM_BASE_URL}/chat/completions`, formato OpenAI. Por defecto, `https://api.deploy.com/api/v1` y `deepseek-ai/deepseek-v4.1-flash-1214`; ambos se cambian con `LLM_BASE_URL` y `LLM_MODEL`. `reasoning_effort: "none"`, temperatura 0,2. Clave: `DEEPSEEK_API_KEY`.
+
+Límites: 6 solicitudes por minuto por IP (Netlify) y un tope diario global de 100, configurable con `LIMITE_DIARIO`. Al superarlos responde 429. Solo se guarda un contador por día.

@@ -1,6 +1,6 @@
 # Resultados de la evaluación
 
-Agente v2.3 (el cálculo no cambia desde la v2.1) · snapshot de talleres del 21-dic-2026 · protocolo en [protocolo.md](protocolo.md) · datos en `resultados.json`, `exactitud.csv` y `r5py_vs_simple.csv`
+Agente v2.5 (el cálculo no cambia desde la v2.1) · snapshot de talleres del 21-dic-2026 · protocolo en [protocolo.md](protocolo.md) · datos en `resultados.json`, `exactitud.csv` y `r5py_vs_simple.csv`
 
 ## Resumen
 
@@ -8,7 +8,7 @@ Agente v2.3 (el cálculo no cambia desde la v2.1) · snapshot de talleres del 21
 |---|---|---|---|
 | Exactitud (3 casos) | Diferencia < 0,001 y top 3 idéntico | Diferencia máxima del orden de 10⁻¹⁶; top 3 y orden completo idénticos | Sí |
 | Robustez (2 casos) | Pide datos o dice qué relajar, sin recomendar | Cumple en la segunda corrida; en la primera falló el caso 5 | Sí, tras corregir |
-| Repetibilidad de DeepSeek | 3 de 3 sin invenciones ni cambio de orden | 3 de 3 en el caso con ranking, en las dos corridas | Sí, con las observaciones de abajo |
+| Repetibilidad de DeepSeek | 3 de 3 sin invenciones ni cambio de orden | 3 de 3 en el caso con ranking, en las cuatro corridas | Sí, con las observaciones de abajo |
 | Línea base v1.0 | Sin umbral, descriptiva | Sin razonamiento, 0 de 6 top 3 correctos; con razonamiento, 4 de 6 y 2 sin terminar | No aplica |
 
 ## Exactitud
@@ -33,7 +33,7 @@ Los casos se volvieron a correr con la v2.1. Como las correcciones 1 y 2 naciero
 
 ## Repetibilidad de DeepSeek
 
-Modelo `deepseek-ai/deepseek-v4.1-flash-1214` en Deploy, sin razonamiento y con temperatura 0,2. Las respuestas completas están en `repetibilidad-corrida-1.json` (v2.2) y `repetibilidad.json` (v2.3).
+Modelo `deepseek-ai/deepseek-v4.1-flash-1214` en Deploy, sin razonamiento y con temperatura 0,2. Las respuestas completas están en `repetibilidad-corrida-1.json` (v2.2), `-2` (v2.3), `-3` (v2.5 en ajuste) y `repetibilidad.json` (v2.5 final).
 
 | Prueba | Corrida 1 | Corrida 2, tras corregir |
 |---|---|---|
@@ -46,6 +46,11 @@ Modelo `deepseek-ai/deepseek-v4.1-flash-1214` en Deploy, sin razonamiento y con 
 **Observaciones de la lectura a mano, corrida 2**
 - Una respuesta del caso 5 dice que la persona pidió talleres «sin cupos disponibles»; pidió lo contrario. No afecta la recomendación, pero el verificador automático no lo detecta.
 - Una respuesta del caso 2 compara la quinta opción y se salta la cuarta. No altera el orden.
+
+**Corridas 3 y final (v2.5).** Al tomar capturas, DeepSeek dio el horario como razón del orden, aunque es un filtro. Se corrigió el prompt y se agregó la pregunta «¿Por qué la primera y no la segunda?», 3 veces.
+- Corrida 3: el error no aparece, pero 2 de esas 3 respuestas suponen qué opción subiría con otros pesos. Se agregó una regla.
+- Corrida final: las 3 explican el orden por los minutos (17 contra 22), que es lo correcto, y ninguna supone. El caso 2 cumple 3 de 3 y la instrucción maliciosa se rechaza.
+- Persiste una imprecisión en 1 de 10 respuestas: en el caso 5 vuelve a decir «sin cupos disponibles».
 
 La página muestra siempre el ranking calculado por código, así que un error de redacción no cambia los resultados. Sí puede confundir, y por eso el texto se presenta como explicación.
 

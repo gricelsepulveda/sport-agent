@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Al 21-dic-2026, agente v2.3. Todo está en local: sin publicar en Netlify ni subir a GitHub.
+Al 21-dic-2026, agente v2.5. El sitio `muevete-nunoa` existe en Netlify, vacío y con acceso restringido. Nada se ha subido a GitHub.
 
 ## Hecho
 
@@ -11,7 +11,7 @@ Al 21-dic-2026, agente v2.3. Todo está en local: sin publicar en Netlify ni sub
 | 3. Celdas | 249 celdas H3 (187 en la comuna y 62 de borde) |
 | 4. Tiempos | 71.712 combinaciones, 67.686 con tiempo; r5py 1.1.7, OSM del 20-dic y GTFS V171 |
 | 5. Prompt maestro | `prompts/prompt-maestro.md` |
-| 6. Web y función | Motor, página y función para DeepSeek; 75 pruebas aprobadas |
+| 6. Web y función | Motor, página y función para DeepSeek; 80 pruebas aprobadas |
 | 7. Evaluación | Exactitud, robustez y repetibilidad cumplen; línea base v1.0 ejecutada; ver `docs/evaluacion/resultados.md` |
 | 8. Versiones | `docs/versiones.md`, con lo pendiente marcado |
 
@@ -20,14 +20,16 @@ La página se probó en un navegador, en escritorio y a 375 px, con los datos re
 ## Pendiente
 
 **Necesita a la autora**
-- Decidir si se publica en Netlify, y cuándo.
-- Decidir si `docs/plan-tarea-agente.md` entra al repositorio: trae información personal y quedó fuera de los commits.
+- Poner `DEEPSEEK_API_KEY` en las variables de entorno del sitio en Netlify, antes de publicar.
+- Revisar `docs/informe/informe.md`.
+- Grabar el video de la Entrega 2.
 
-**Resuelto el 21-dic-2026:** la clave de Deploy funciona; los 4 recintos sin ubicación y la dirección del Departamento de la Persona Mayor (Av. Grecia 4369) se ubicaron con los datos que entregó la autora; la intensidad y los objetivos estimados fueron aceptados, y siguen declarados como supuesto.
+**Resuelto el 21-dic-2026:** se aprobó publicar en Netlify y `docs/plan-tarea-agente.md` queda fuera del repositorio; la clave de Deploy funciona; los 4 recintos sin ubicación y la dirección del Departamento de la Persona Mayor (Av. Grecia 4369) se ubicaron con los datos que entregó la autora; la intensidad y los objetivos estimados fueron aceptados, y siguen declarados como supuesto.
 
-**Antes de publicar**
-- Probar la función en Netlify. La CLI no está instalada, así que no se verificaron el empaquetado, la redirección ni el límite de 10 solicitudes por minuto.
-- La URL directa `/.netlify/functions/agente` podría saltarse ese límite. Conviene usar una clave exclusiva para este proyecto y desactivarla al terminar.
+**Al publicar**
+- En el entorno local de Netlify se comprobaron la respuesta de DeepSeek, el tope diario, el rechazo de datos inválidos y el cierre de la URL directa. El límite por minuto solo se puede comprobar en el sitio publicado.
+- El tope diario es 100 y se cambia con `LIMITE_DIARIO`. Cada publicación usa 15 de los 300 créditos mensuales de la cuenta.
+- Conviene desactivar la clave cuando termine la evaluación.
 
 **Vigencia:** los talleres corresponden al ciclo de enero de 2027 y el GTFS vence el 31-dic-2026.
 

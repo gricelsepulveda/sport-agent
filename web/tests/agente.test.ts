@@ -46,7 +46,7 @@ describe('llamada al modelo', () => {
     const r = await post(solicitud('¿Por qué Yoga?'));
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
-      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.4',
+      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.5',
     });
     const [url, opciones] = fetchFalso.mock.calls[0]!;
     expect(url).toBe('https://api.deploy.com/api/v1/chat/completions');
@@ -57,7 +57,7 @@ describe('llamada al modelo', () => {
     });
     const [sistema, usuario] = cuerpo.messages;
     expect(sistema.role).toBe('system');
-    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.3');
+    expect(sistema.content).toContain('Muévete Ñuñoa · Prompt maestro v2.5');
     expect(sistema.content).not.toContain(CELDA);
     expect(usuario.content).toContain('<datos>');
     expect(usuario.content).toContain('¿Por qué Yoga?');

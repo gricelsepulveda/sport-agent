@@ -163,3 +163,7 @@ __pycache__/
 *.pyc
 .netlify/
 web/dist/
+
+# macOS y archivos temporales de Office
+.DS_Store
+~$*

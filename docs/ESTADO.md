@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Al 21-dic-2026, agente v2.5. El sitio `muevete-nunoa` existe en Netlify, vacío y con acceso restringido. Nada se ha subido a GitHub.
+Al 21-dic-2026, agente v2.5. Publicado en <https://muevete-nunoa.netlify.app>, con acceso público. Nada se ha subido a GitHub.
 
 ## Hecho
 
@@ -20,14 +20,15 @@ La página se probó en un navegador, en escritorio y a 375 px, con los datos re
 ## Pendiente
 
 **Necesita a la autora**
-- Poner `DEEPSEEK_API_KEY` en las variables de entorno del sitio en Netlify, antes de publicar.
-- Revisar `docs/informe/informe.md`.
-- Grabar el video de la Entrega 2.
+- Revisar y entregar `docs/informe/informe.pptx` (versión en texto: `informe.md`).
+- Grabar el video de la Entrega 2 con `docs/informe/guion-video.md`.
 
 **Resuelto el 21-dic-2026:** se aprobó publicar en Netlify y `docs/plan-tarea-agente.md` queda fuera del repositorio; la clave de Deploy funciona; los 4 recintos sin ubicación y la dirección del Departamento de la Persona Mayor (Av. Grecia 4369) se ubicaron con los datos que entregó la autora; la intensidad y los objetivos estimados fueron aceptados, y siguen declarados como supuesto.
 
-**Al publicar**
-- En el entorno local de Netlify se comprobaron la respuesta de DeepSeek, el tope diario, el rechazo de datos inválidos y el cierre de la URL directa. El límite por minuto solo se puede comprobar en el sitio publicado.
+**Publicación**
+- Verificado en el sitio público: búsqueda por dirección, ranking, explicación de DeepSeek, vista en celular, límite por minuto (429), URL directa cerrada (404) y clave ausente de los archivos.
+- Se publica desde una copia limpia, sin `.env` ni `docs/`: `git archive HEAD netlify.toml netlify prompts web data`.
+- En el entorno local de Netlify se comprobaron la respuesta de DeepSeek, el tope diario, el rechazo de datos inválidos y el cierre de la URL directa.
 - El tope diario es 100 y se cambia con `LIMITE_DIARIO`. Cada publicación usa 15 de los 300 créditos mensuales de la cuenta.
 - Conviene desactivar la clave cuando termine la evaluación.
 

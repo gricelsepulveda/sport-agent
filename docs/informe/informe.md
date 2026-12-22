@@ -117,7 +117,7 @@ El código calcula y DeepSeek explica. La página muestra siempre el ranking del
 - **Web:** formulario, ranking, mapa y tablas de las cinco etapas.
 - **Función en el servidor:** guarda la clave del modelo, valida los datos y limita el uso a 6 consultas por minuto por persona y 100 al día en total.
 - **Modelo:** DeepSeek V4.1 Flash, alojado en Deploy, sin razonamiento y con temperatura 0,2.
-- **URL:** <https://muevete-nunoa.netlify.app> <!-- PENDIENTE: publicar y verificar -->
+- **URL:** <https://muevete-nunoa.netlify.app> (publicada y verificada el 21-dic-2026)
 
 Construí el código con apoyo de Claude, un asistente de inteligencia artificial. DeepSeek es el motor de explicación del agente.
 

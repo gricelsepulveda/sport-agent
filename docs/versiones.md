@@ -10,7 +10,7 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 | v2.2 | Conexión con DeepSeek a través de Deploy | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026.** Mostró un error al explicar el caso sin resultados |
 | v2.3 | Corrección de ese error | Los mismos 5 | **Probada con respuestas reales el 21-dic-2026** |
 | v2.4 | Límites de uso para poder publicar | Los mismos 5 | **Probada en el entorno local de Netlify el 21-dic-2026** |
-| v2.5 | El prompt aclara de qué depende el orden | Los mismos 5 | **Versión actual, probada con respuestas reales en local.** Falta publicarla |
+| v2.5 | El prompt aclara de qué depende el orden | Los mismos 5 | **Versión actual, publicada el 21-dic-2026** en <https://muevete-nunoa.netlify.app> |
 
 ## Qué cambia entre versiones y por qué
 
@@ -46,4 +46,4 @@ Solo se registra lo que de verdad se hizo. Lo pendiente queda marcado como tal, 
 - [x] v1.0: resultados de la línea base (`docs/evaluacion/linea_base_v1.json`).
 - [x] v2.5: prueba de repetibilidad (`docs/evaluacion/repetibilidad.json`).
 - [x] v2.5: capturas en local (`docs/informe/img`).
-- [ ] v2.5: web publicada y verificada.
+- [x] v2.5: web publicada y verificada con una consulta real.

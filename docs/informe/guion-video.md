@@ -111,7 +111,9 @@ Los textos son para decirlos con tus palabras, no para leerlos.
 >
 > Lo más difícil no fue el cálculo, fue la calibración. La primera versión recomendaba «Futsal Femenino» sin haber preguntado. Después DeepSeek dijo que con 17 minutos se recuperaban 42 talleres, cuando era uno. Y más tarde explicó el orden por el horario, que es solo un filtro.
 >
-> Esos errores los encontré leyendo resultados, no en las métricas. Aún queda uno: en 1 de 10 respuestas finales el modelo se equivocó al hablar de los cupos. No cambia el ranking, y la página advierte que ante la duda vale la tabla.
+> Y ya publicada la página, probé una dirección y me ubicó en otro barrio, a más de un kilómetro. Tuve que crear un índice propio de calles.
+>
+> Esos errores los encontré usando el agente, no en las métricas. Aún queda uno: en 1 de 10 respuestas finales el modelo se equivocó al hablar de los cupos. No cambia el ranking, y la página advierte que ante la duda vale la tabla.
 >
 > Construí el código con apoyo de Claude; las decisiones de diseño y los supuestos son míos.
 

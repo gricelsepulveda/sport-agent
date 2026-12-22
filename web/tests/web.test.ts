@@ -1,26 +1,87 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
-import { aCelda, ubicarPorDireccion, urlNominatim } from '../src/ubicacion.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  aCelda, buscarEnCalles, normalizarCalle, partirDireccion, ubicarPorDireccion, urlNominatim, type Calles,
+} from '../src/ubicacion.ts';
 import { urlSegura } from '../src/ui/dom.ts';
 import { fecha, horario } from '../src/ui/formato.ts';
 import { aSaaty, unirTramos } from '../src/ui/formulario.ts';
 import { partirTexto } from '../src/ui/resultados.ts';
 import celdas from './fixtures/celdas.json';
 
+const calles = JSON.parse(readFileSync(new URL('../../data/calles.json', import.meta.url), 'utf8')) as Calles;
+const sinCalles = async (): Promise<Calles> => ({});
+const conCalles = async () => calles;
+const simular = (lugares: unknown[]) => {
+  const falso = vi.fn(async (_: string | URL | Request) => Response.json(lugares));
+  vi.stubGlobal('fetch', falso);
+  return falso;
+};
+const BARRIO = { lat: '-33.4725', lon: '-70.6043', category: 'place', display_name: 'Barrio Plaza Zañartu, Ñuñoa, Chile', address: {} };
+const VIA = { lat: '-33.4545', lon: '-70.5935', category: 'highway', display_name: 'Calle Uno, Ñuñoa, Chile', address: { road: 'Calle Uno' } };
+
 describe('ubicación', () => {
-  it('consulta Nominatim una vez, acotada a la zona con cobertura', async () => {
-    const falso = vi.fn(async (_: string | URL | Request) =>
-      Response.json([{ lat: '-33.4545', lon: '-70.5935', place_rank: 26, display_name: 'Calle Uno, Ñuñoa, Chile' }]));
-    vi.stubGlobal('fetch', falso);
-    const u = await ubicarPorDireccion('Calle Uno', celdas.celdas);
-    vi.unstubAllGlobals();
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('separa calle y número', () => {
+    expect(partirDireccion('Zanartu 980')).toEqual({ calle: 'Zanartu', numero: 980 });
+    expect(partirDireccion('Av. Grecia #4369, Ñuñoa')).toEqual({ calle: 'Av. Grecia', numero: 4369 });
+    expect(partirDireccion('19 de Abril 3500 depto 42')).toEqual({ calle: '19 de Abril', numero: 3500 });
+    expect(partirDireccion('19 de Abril')).toEqual({ calle: '19 de Abril', numero: null });
+    expect(partirDireccion('Irarrázaval N° 3000')).toEqual({ calle: 'Irarrázaval', numero: 3000 });
+  });
+
+  it('ignora tildes, eñes, mayúsculas y el tipo de vía', () => {
+    for (const c of ['Zanartu', 'ZAÑARTU', 'Av. Zañartu', 'avda zanartu']) expect(normalizarCalle(c).clave).toBe('zanartu');
+  });
+
+  it('ubica «Zanartu 980» en la calle y no en el barrio, sin consultar a Nominatim', async () => {
+    const falso = simular([BARRIO]);
+    const u = await ubicarPorDireccion('Zanartu 980', celdas.celdas, conCalles);
+    expect(falso).not.toHaveBeenCalled();
+    expect(u).toEqual(await ubicarPorDireccion('Avenida Zañartu 980', celdas.celdas, conCalles));
+    expect(u.celda).not.toBe(aCelda(-33.4725, -70.6043));
+    expect(u.detalle).toContain('Avenida Zañartu');
+    expect(u.detalle).not.toMatch(/agrega el número|H3|89b2/);
+  });
+
+  it('encuentra números exactos y estima los intermedios', () => {
+    expect(buscarEnCalles('Irarrazaval 3000', calles)!.detalle).toBe('Encontramos: Avenida Irarrázaval 3000.');
+    expect(buscarEnCalles('Av Grecia 4369', calles)!.detalle).toBe('Encontramos: Avenida Grecia 4369.');
+    const dos: Calles = { 'Calle Uno': [[100, -33.45, -70.6], [200, -33.45, -70.598]] };
+    const u = buscarEnCalles('calle uno 150', dos)!;
+    expect(u.celda).toBe(aCelda(-33.45, -70.599));
+    expect(u.detalle).toContain('entre el 100 y el 200');
+    expect(buscarEnCalles('calle uno 2000', dos)).toBeNull();
+  });
+
+  it('si la calle no está en el índice, consulta Nominatim una vez y prefiere la calle al barrio', async () => {
+    const falso = simular([BARRIO, VIA]);
+    const u = await ubicarPorDireccion('Calle Uno 980', celdas.celdas, sinCalles);
     expect(falso).toHaveBeenCalledTimes(1);
     const url = new URL(String(falso.mock.calls[0]![0]));
     expect(url.host).toBe('nominatim.openstreetmap.org');
     expect(url.searchParams.get('bounded')).toBe('1');
     expect(u.celda).toBe(aCelda(-33.4545, -70.5935));
     expect(JSON.stringify(u)).not.toContain('-33.45');
-    expect(u.detalle).toContain('aproximado');
+    expect(u.detalle).toContain('No encontramos el número 980');
+    expect(u.detalle).not.toContain('agrega el número');
+  });
+
+  it('sin número, pide agregarlo', async () => {
+    simular([VIA]);
+    expect((await ubicarPorDireccion('Calle Uno', celdas.celdas, conCalles)).detalle).toContain('agrega el número');
+  });
+
+  it('con número escrito no acepta un barrio como respuesta', async () => {
+    simular([BARRIO]);
+    await expect(ubicarPorDireccion('Inexistente 123', celdas.celdas, conCalles)).rejects.toThrow('No encontramos');
+  });
+
+  it('si falla la descarga del índice, usa Nominatim', async () => {
+    simular([{ ...VIA, address: { road: 'Calle Uno', house_number: '980' } }]);
+    const u = await ubicarPorDireccion('Calle Uno 980', celdas.celdas, async () => { throw new Error(); });
+    expect(u.detalle).toBe('Encontramos: Calle Uno 980.');
   });
 
   it('ordena el rectángulo como oeste, norte, este, sur', () => {
@@ -31,9 +92,9 @@ describe('ubicación', () => {
 
   it('avisa si no encuentra la dirección o el servicio falla', async () => {
     vi.stubGlobal('fetch', async () => Response.json([]));
-    await expect(ubicarPorDireccion('x', celdas.celdas)).rejects.toThrow('No encontramos');
+    await expect(ubicarPorDireccion('x', celdas.celdas, sinCalles)).rejects.toThrow('No encontramos');
     vi.stubGlobal('fetch', async () => new Response('', { status: 503 }));
-    await expect(ubicarPorDireccion('x', celdas.celdas)).rejects.toThrow('no respondió');
+    await expect(ubicarPorDireccion('x', celdas.celdas, sinCalles)).rejects.toThrow('no respondió');
     vi.unstubAllGlobals();
   });
 });

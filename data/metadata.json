@@ -84,5 +84,11 @@
       "Origen: centro de la celda H3",
       "A pie y en auto, el mismo tiempo en las tres franjas"
     ]
+  },
+  "calles": {
+    "fuente": "OpenStreetMap, el mismo extracto de los tiempos de viaje",
+    "calles": 766,
+    "numeros": 14547,
+    "descartados": 18
   }
 }

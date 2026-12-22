@@ -1,4 +1,5 @@
 import type { Datos } from './motor/tipos.ts';
+import type { Calles } from './ubicacion.ts';
 
 export interface Celda {
   id: string;
@@ -21,6 +22,13 @@ async function leer<T>(nombre: string): Promise<T> {
   }
   return r.json() as Promise<T>;
 }
+
+let calles: Promise<Calles> | undefined;
+/** Se descarga recién al buscar una dirección. */
+export const cargarCalles = () => (calles ??= leer<Calles>('calles').catch((e: unknown) => {
+  calles = undefined;
+  throw e;
+}));
 
 interface Metadata {
   talleres?: { fecha_snapshot?: string };

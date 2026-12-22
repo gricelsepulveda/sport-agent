@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
 const RAIZ = resolve(import.meta.dirname, '..');
 /** DATOS_DIR permite probar con los fixtures; por defecto usa data/. */
 const DATOS = resolve(process.env.DATOS_DIR ?? join(RAIZ, 'data'));
-const ARCHIVOS = ['talleres.json', 'recintos.json', 'celdas.json', 'tiempos.json', 'metadata.json'];
+const ARCHIVOS = ['talleres.json', 'recintos.json', 'celdas.json', 'calles.json', 'tiempos.json', 'metadata.json'];
 
 /** Publica los JSON de data/ en /data/ sin copiarlos dentro de web/. */
 function datosEstaticos(): Plugin {

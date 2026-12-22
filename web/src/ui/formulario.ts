@@ -1,4 +1,4 @@
-import type { DatosWeb } from '../datos.ts';
+import { cargarCalles, type DatosWeb } from '../datos.ts';
 import { calcularAhp, CR_MAXIMO } from '../motor/ahp.ts';
 import { DIAS, type ComparacionesAhp, type PerfilEntrada, type Tramo } from '../motor/tipos.ts';
 import { ErrorUbicacion, ubicarPorDireccion, ubicarPorNavegador, type Ubicacion } from '../ubicacion.ts';
@@ -204,7 +204,7 @@ export function montarFormulario(datos: DatosWeb): Formulario {
       try {
         const u = await buscar();
         celda = u.celda;
-        if (cobertura.has(celda)) decir(`${u.detalle} Zona H3 ${celda}.`);
+        if (cobertura.has(celda)) decir(u.detalle);
         else decir('Fuera de cobertura: solo tenemos tiempos de viaje desde Ñuñoa y sus bordes.', true);
       } catch (e) {
         celda = null;
@@ -225,7 +225,7 @@ export function montarFormulario(datos: DatosWeb): Formulario {
       return Promise.resolve();
     }
     ultimaBusqueda = texto;
-    return ubicar(() => ubicarPorDireccion(texto, datos.celdas));
+    return ubicar(() => ubicarPorDireccion(texto, datos.celdas, cargarCalles));
   }
 
   $('#buscar').addEventListener('click', () => void buscarDireccion());

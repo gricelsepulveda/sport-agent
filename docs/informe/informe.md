@@ -2,7 +2,7 @@
 
 **Entrega 1 · Diseño y validación de agentes · Magíster en Ingeniería Industrial**
 
-Agente v2.5 · datos al 21 de diciembre de 2026
+Agente v2.6 · datos al 21 de diciembre de 2026
 
 ## Resumen
 
@@ -104,7 +104,7 @@ La salida de cada etapa es la entrada de la siguiente.
 
 Dividí la comuna y su borde en 249 celdas hexagonales H3. Con r5py calculé una sola vez los minutos desde cada celda a cada recinto, para 3 modos y 3 franjas: 71.712 combinaciones, 67.686 con tiempo de viaje de hasta 60 minutos.
 
-**Privacidad.** La dirección se consulta en Nominatim (OpenStreetMap) y no se guarda. DeepSeek recibe el perfil, la celda y los resultados, nunca la dirección.
+**Privacidad.** La dirección se busca en un índice propio de calles y números, dentro del navegador. Si no aparece, se consulta en Nominatim (OpenStreetMap). No se guarda. DeepSeek recibe el perfil, la celda y los resultados, nunca la dirección.
 
 ### 2.5 Qué hace el código y qué hace el modelo de lenguaje
 
@@ -219,7 +219,7 @@ El modelo razonando sí puede calcular: acertó en todo lo que terminó. No conv
 
 ### 4.5 Análisis crítico: lo que las pruebas automáticas no vieron
 
-Los errores más importantes aparecieron leyendo resultados y respuestas, no en las métricas.
+Los errores más importantes aparecieron al usar el agente y leer sus respuestas, no en las métricas.
 
 | Hallazgo | Corrección |
 |---|---|
@@ -227,6 +227,7 @@ Los errores más importantes aparecieron leyendo resultados y respuestas, no en 
 | Sin opciones, no decía qué relajar cuando un cambio no bastaba | Propone la combinación mínima de cambios |
 | DeepSeek dijo que con 17 minutos se recuperaban 42 talleres; se recupera 1 | Datos con nombres sin ambigüedad y prompt más claro |
 | DeepSeek explicó el orden por el horario, que es un filtro y no un criterio | El prompt indica de qué depende el orden. En la corrida final no reapareció |
+| Ya publicado, «Zanartu 980» se ubicó en el barrio Plaza Zañartu, a más de 1 km, y pedía agregar un número que ya estaba escrito | Índice propio con 766 calles y 14.547 números; con número escrito, ya no acepta un barrio |
 
 **Error que persiste.** En la corrida final, 1 de 10 respuestas dijo que la persona pidió talleres «sin cupos disponibles», cuando pidió lo contrario. No altera el ranking, pero muestra que el texto generado requiere cautela. La página lo advierte.
 
@@ -236,6 +237,7 @@ Los errores más importantes aparecieron leyendo resultados y respuestas, no en 
 - **Casos no del todo independientes.** Dos correcciones nacieron de los mismos casos con que volví a probar.
 - **Supuestos propios.** La intensidad y los objetivos los estimé por disciplina, y las bonificaciones 0,10 y 0,05 las fijé yo.
 - **Ubicaciones.** 19 de los 32 recintos tienen ubicación aproximada.
+- **Direcciones.** Si falta un número, se estima con los vecinos. Al ocultar números conocidos, el 89% quedó en la misma zona.
 - **Tiempos.** En auto no consideran tráfico ni estacionamiento, y las franjas no usan la hora exacta de cada taller.
 - **Vigencia.** Los datos son una copia del 21-dic-2026; cupos y precios pueden cambiar.
 
@@ -244,7 +246,8 @@ Los errores más importantes aparecieron leyendo resultados y respuestas, no en 
 1. Probar con 5 a 8 vecinos: si elegirían alguna de las tres primeras opciones y si entienden la explicación.
 2. Evaluar con perfiles nuevos, no usados al corregir.
 3. Verificar en terreno las ubicaciones aproximadas y la intensidad con la Corporación.
-4. Actualizar los datos en cada ciclo y repetir la evaluación.
+4. Completar la numeración de las calles que faltan en el mapa.
+5. Actualizar los datos en cada ciclo y repetir la evaluación.
 
 ## 5. Conclusión
 
@@ -261,6 +264,7 @@ El agente cumple su propósito dentro de lo evaluado: reduce 331 registros a un 
 | v2.3 | Datos sin ambigüedad cuando no hay resultados | Error de los 42 talleres |
 | v2.4 | Límites de uso por persona y por día | Proteger el saldo al publicar |
 | v2.5 | El prompt indica de qué depende el orden | Error de atribuirlo al horario |
+| v2.6 | Búsqueda de direcciones con índice propio | Una dirección quedaba en el barrio equivocado |
 
 Todas son del 21 de diciembre de 2026.
 

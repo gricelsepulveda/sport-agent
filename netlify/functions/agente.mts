@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reservarCupo } from '../lib/cuota.mts';
 
-export const VERSION_AGENTE = '2.5';
+export const VERSION_AGENTE = '2.6';
 export const MAX_BYTES = 24_000;
 /** Modelo DeepSeek alojado en Deploy (ex Hive), API compatible con OpenAI. Se cambia por entorno. */
 export const MODELO = 'deepseek-ai/deepseek-v4.1-flash-1214';

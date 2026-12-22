@@ -5,7 +5,7 @@
  * Escribe docs/evaluacion/repetibilidad.json.
  */
 import { readFile, writeFile } from 'node:fs/promises';
-import agente from '../../netlify/functions/agente.mts';
+import { atender } from '../../netlify/functions/agente.mts';
 import { armarSolicitud } from '../src/agente.ts';
 import type { DatosWeb } from '../src/datos.ts';
 import { ejecutar } from '../src/motor/ejecutar.ts';
@@ -31,9 +31,10 @@ const buscar = (texto: string, d: string) =>
 async function preguntar(caso: string, pregunta: string) {
   const { perfil, celda } = await leer(`docs/evaluacion/perfiles/${caso}.json`);
   const solicitud = armarSolicitud(ejecutar(perfil, celda, datos), datos, pregunta);
-  const r = await agente(new Request('http://localhost/api/agente', {
+  // Prueba local: no descuenta del tope diario del sitio.
+  const r = await atender(new Request('http://localhost/api/agente', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(solicitud),
-  }));
+  }), async () => true);
   const cuerpo = await r.json() as { texto?: string; modelo?: string; error?: string };
   const texto = cuerpo.texto ?? '';
   const ranking = solicitud.resultados.ranking;

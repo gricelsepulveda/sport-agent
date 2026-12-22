@@ -63,6 +63,9 @@ export interface Explicacion {
   version_agente: string;
 }
 
+/** Se llegó a un límite de uso: por minuto (Netlify) o diario (la función). */
+export class LimiteDeUso extends Error {}
+
 export async function pedirExplicacion(solicitud: object): Promise<Explicacion> {
   const r = await fetch('/api/agente', {
     method: 'POST',
@@ -70,6 +73,7 @@ export async function pedirExplicacion(solicitud: object): Promise<Explicacion> 
     body: JSON.stringify(solicitud),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  if (r.status === 429) throw new LimiteDeUso();
   if (!r.ok) throw new Error(`Estado ${r.status}`);
   const datos = await r.json() as Partial<Explicacion>;
   if (typeof datos.texto !== 'string') throw new Error('Respuesta inesperada');

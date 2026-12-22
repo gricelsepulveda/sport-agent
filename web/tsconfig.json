@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "scripts", "tests", "vite.config.ts", "../netlify/functions/*.mts"]
+  "include": ["src", "scripts", "tests", "vite.config.ts", "../netlify/functions/*.mts", "../netlify/lib/*.mts"]
 }

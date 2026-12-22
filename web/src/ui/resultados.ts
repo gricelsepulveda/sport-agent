@@ -1,4 +1,4 @@
-import { armarSolicitud, pedirExplicacion } from '../agente.ts';
+import { armarSolicitud, LimiteDeUso, pedirExplicacion } from '../agente.ts';
 import type { DatosWeb } from '../datos.ts';
 import type { Combinacion, Grupo, Resultado, Sugerencia, Taller } from '../motor/tipos.ts';
 import { h, urlSegura } from './dom.ts';
@@ -114,9 +114,10 @@ function seccionAgente(r: Resultado, datos: DatosWeb) {
       const x = await pedirExplicacion(armarSolicitud(r, datos, pregunta.value));
       respuesta.replaceChildren(...pintarTexto(x.texto),
         h('p', { class: 'ayuda' }, `Texto generado por ${x.modelo}, agente v${x.version_agente}. Puede tener errores; ante la duda, vale la tabla.`));
-    } catch {
-      respuesta.replaceChildren(h('p', { class: 'aviso' },
-        'La explicación con IA no está disponible ahora. Los resultados de esta página no dependen de ella.'));
+    } catch (error) {
+      respuesta.replaceChildren(h('p', { class: 'aviso' }, error instanceof LimiteDeUso
+        ? 'Se llegó al límite de explicaciones por ahora. Espera un minuto; si sigue igual, vuelve mañana. Los resultados de esta página no dependen de ellas.'
+        : 'La explicación con IA no está disponible ahora. Los resultados de esta página no dependen de ella.'));
     } finally {
       boton.disabled = false;
     }

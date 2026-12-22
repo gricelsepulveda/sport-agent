@@ -1,6 +1,7 @@
 import { cellToCenterChild, cellToParent, getRes0Cells, isValidCell, latLngToCell, cellToChildren } from 'h3-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import agente, { esCeldaH3Res9, MAX_BYTES } from '../../netlify/functions/agente.mts';
+import { atender, config, esCeldaH3Res9, MAX_BYTES } from '../../netlify/functions/agente.mts';
+import { type Almacen, hoyEnChile, leerLimite, reservarCupo } from '../../netlify/lib/cuota.mts';
 import { armarSolicitud } from '../src/agente.ts';
 import type { DatosWeb } from '../src/datos.ts';
 import { ejecutar } from '../src/motor/ejecutar.ts';
@@ -11,6 +12,7 @@ const datosWeb: DatosWeb = { ...datos, celdas: celdas.celdas, fecha: '2026-12-21
 const solicitud = (pregunta = '') =>
   structuredClone(armarSolicitud(ejecutar(perfilBase, CELDA, datos), datosWeb, pregunta)) as any;
 
+const agente = (req: Request) => atender(req, async () => true);
 const post = (cuerpo: unknown, cabeceras: Record<string, string> = {}) =>
   agente(new Request('https://sitio.test/api/agente', {
     method: 'POST',
@@ -44,7 +46,7 @@ describe('llamada al modelo', () => {
     const r = await post(solicitud('¿Por qué Yoga?'));
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
-      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.3',
+      texto: 'Te conviene Yoga.', modelo: 'deepseek-flash', version_agente: '2.4',
     });
     const [url, opciones] = fetchFalso.mock.calls[0]!;
     expect(url).toBe('https://api.deploy.com/api/v1/chat/completions');
@@ -182,5 +184,62 @@ describe('validación H3 sin dependencias', () => {
     }
     const distintas = muestras.filter((m) => esCeldaH3Res9(m) !== (isValidCell(m) && m.startsWith('89')));
     expect(distintas).toEqual([]);
+  });
+});
+
+describe('límites de uso', () => {
+  /** Almacén en memoria con la misma escritura condicional que Netlify Blobs. */
+  const memoria = () => {
+    const m = new Map<string, { data: unknown; etag: string }>();
+    let n = 0;
+    const almacen: Almacen = {
+      getWithMetadata: async (k) => m.get(k) ?? null,
+      setJSON: async (k, data, c) => {
+        const a = m.get(k);
+        if ('onlyIfNew' in c ? a : a?.etag !== c.onlyIfMatch) return { modified: false };
+        m.set(k, { data, etag: `e${n++}` });
+        return { modified: true };
+      },
+    };
+    return { m, almacen };
+  };
+  const pedir = (reservar: () => Promise<boolean>, cuerpo: unknown = solicitud('')) =>
+    atender(new Request('https://sitio.test/api/agente', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo),
+    }), reservar);
+
+  it('corta al llegar al tope y vuelve a abrir al día siguiente', async () => {
+    const { almacen } = memoria();
+    const r = [];
+    for (let i = 0; i < 4; i++) r.push(await reservarCupo(almacen, 3, '2026-12-22'));
+    expect(r).toEqual([true, true, true, false]);
+    expect(await reservarCupo(almacen, 3, '2026-12-23')).toBe(true);
+  });
+
+  it('las consultas simultáneas nunca superan el tope', async () => {
+    const { m, almacen } = memoria();
+    const r = await Promise.all(Array.from({ length: 30 }, () => reservarCupo(almacen, 5, 'd')));
+    expect(r.filter(Boolean).length).toBeLessThanOrEqual(5);
+    expect(m.get('d')!.data).toBe(r.filter(Boolean).length);
+  });
+
+  it('sin cupo o si falla el contador, no llama al modelo', async () => {
+    expect((await pedir(async () => false)).status).toBe(429);
+    expect((await pedir(async () => { throw new Error('caído'); })).status).toBe(500);
+    expect(fetchFalso).not.toHaveBeenCalled();
+  });
+
+  it('una solicitud inválida no gasta cupo', async () => {
+    const reservar = vi.fn(async () => true);
+    expect((await pedir(reservar, { hola: 1 })).status).toBe(400);
+    expect(reservar).not.toHaveBeenCalled();
+  });
+
+  it('usa el día de Chile, un tope válido y una sola ruta con límite por IP', () => {
+    expect(hoyEnChile(new Date('2026-12-22T01:00:00Z'))).toBe('2026-12-21');
+    expect([leerLimite(''), leerLimite('abc'), leerLimite('-1'), leerLimite('0'), leerLimite('30')])
+      .toEqual([100, 100, 100, 0, 30]);
+    expect(config.path).toBe('/api/agente');
+    expect(config.rateLimit.aggregateBy).toEqual(['ip', 'domain']);
   });
 });

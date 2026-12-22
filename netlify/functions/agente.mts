@@ -5,8 +5,9 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reservarCupo } from '../lib/cuota.mts';
 
-export const VERSION_AGENTE = '2.3';
+export const VERSION_AGENTE = '2.4';
 export const MAX_BYTES = 24_000;
 /** Modelo DeepSeek alojado en Deploy (ex Hive), API compatible con OpenAI. Se cambia por entorno. */
 export const MODELO = 'deepseek-ai/deepseek-v4.1-flash-1214';
@@ -264,7 +265,8 @@ const responder = (estado: number, cuerpo: object, extra: Record<string, string>
     headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra },
   });
 
-export default async function agente(req: Request): Promise<Response> {
+/** `reservar` descuenta del tope diario. Si falla, no se llama al modelo. */
+export async function atender(req: Request, reservar: () => Promise<boolean>): Promise<Response> {
   try {
     if (req.method !== 'POST') return responder(405, { error: 'Método no permitido.' }, { allow: 'POST' });
     if (req.headers.get('sec-fetch-site') === 'cross-site') {
@@ -276,7 +278,11 @@ export default async function agente(req: Request): Promise<Response> {
     const entrada = validar(await leerCuerpo(req));
     const clave = process.env.DEEPSEEK_API_KEY;
     if (!clave) throw new ErrorHttp(503, 'El agente no está disponible.');
-    const respuesta = await consultarModelo(clave, armarMensajes(await leerPrompt(), entrada));
+    const mensajes = armarMensajes(await leerPrompt(), entrada);
+    if (!await reservar()) {
+      throw new ErrorHttp(429, 'Se alcanzó el máximo de explicaciones por hoy. El ranking sigue disponible.');
+    }
+    const respuesta = await consultarModelo(clave, mensajes);
     return responder(200, { ...respuesta, version_agente: VERSION_AGENTE });
   } catch (e) {
     return e instanceof ErrorHttp
@@ -284,3 +290,11 @@ export default async function agente(req: Request): Promise<Response> {
       : responder(500, { error: 'El agente no está disponible.' });
   }
 }
+
+export default (req: Request) => atender(req, () => reservarCupo());
+
+/** Con `path`, la función responde solo ahí: `/.netlify/functions/agente` deja de existir. */
+export const config = {
+  path: '/api/agente',
+  rateLimit: { windowLimit: 6, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};

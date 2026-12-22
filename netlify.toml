@@ -1,5 +1,5 @@
 [build]
-  command = "npm --prefix web ci && npm --prefix web run build"
+  command = "npm --prefix netlify ci && npm --prefix web ci && npm --prefix web run build"
   publish = "web/dist"
   functions = "netlify/functions"
 
@@ -9,17 +9,6 @@
 [functions]
   node_bundler = "esbuild"
   included_files = ["prompts/prompt-maestro.md"]
-
-# La API de DeepSeek es de pago por uso: se limita por IP.
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-  force = true
-  [redirects.rate_limit]
-    window_limit = 10
-    window_size = 60
-    aggregate_by = ["ip", "domain"]
 
 [[headers]]
   for = "/*"
